@@ -7,10 +7,18 @@ cache
 .cache
 .data
 
-tsconfig.temp.json
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
 
-todo.md
 yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
 yalc.lock
 node_modules
 npm-debug.log
@@ -24,7 +32,6 @@ report.*.json
 .DS_Store
 .idea
 .vscode
-.yarn
 *.suo
 *.ntvs*
 *.njsproj
