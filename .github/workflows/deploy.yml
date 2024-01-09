@@ -23,13 +23,13 @@ jobs:
           MEILISEARCH_READ_KEY: ${{ secrets.MEILISEARCH_READ_KEY }}
           MEILISEARCH_WRITE_KEY: ${{ secrets.MEILISEARCH_WRITE_KEY }}
       - name: Deploy
-        if: ${{ github.repository == 'cordis/docs' && github.ref == 'refs/heads/main' }}
+        if: ${{ github.repository == 'cordisjs/docs' && github.ref == 'refs/heads/main' }}
         uses: peaceiris/actions-gh-pages@v3
         with:
           personal_token: ${{ secrets.WORKFLOW_TOKEN }}
           external_repository: koishi-bot/cordis
           publish_branch: pages
-          publish_dir: docs/.vitepress/dist
+          publish_dir: .vitepress/dist
           force_orphan: true
           enable_jekyll: true
           commit_message: '[skip ci] deploy'

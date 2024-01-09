@@ -6,66 +6,75 @@
     "sidebar": {
       "/guide/": [{
         "text": "介绍",
-        "link": "/index.md"
+        "link": "/guide/index.md"
+      }, {
+        "text": "理念",
+        "items": [{
+          "text": "可逆的插件系统",
+          "link": "/guide/philosophy/disposable.md"
+        }, {
+          "text": "从框架到元框架",
+          "link": "/guide/philosophy/framework.md"
+        }]
       }, {
         "text": "基础",
         "items": [{
           "text": "认识插件",
-          "link": "/essential/index.md"
+          "link": "/guide/essential/index.md"
         }, {
           "text": "生命周期",
-          "link": "/essential/lifecycle.md"
+          "link": "/guide/essential/lifecycle.md"
         }, {
           "text": "服务与依赖",
-          "link": "/essential/service.md"
+          "link": "/guide/essential/service.md"
         }, {
           "text": "插件配置",
-          "link": "/essential/config.md"
+          "link": "/guide/essential/config.md"
         }]
       }, {
         "text": "CLI",
         "items": [{
           "text": "配置文件",
-          "link": "/loader/index.md"
+          "link": "/guide/loader/index.md"
         }, {
           "text": "插件组与插件包",
-          "link": "/loader/group.md"
+          "link": "/guide/loader/group.md"
         }, {
           "text": "服务隔离与拦截",
-          "link": "/loader/service.md"
+          "link": "/guide/loader/service.md"
         }, {
           "text": "模块热替换",
-          "link": "/loader/hmr.md"
+          "link": "/guide/loader/hmr.md"
         }]
       }, {
         "text": "客户端",
         "items": [{
           "text": "网页控制台",
-          "link": "/webui/index.md"
+          "link": "/guide/webui/index.md"
         }, {
           "text": "插件市场",
-          "link": "/webui/market.md"
+          "link": "/guide/webui/market.md"
         }, {
           "text": "客户端扩展",
-          "link": "/webui/plugin.md"
+          "link": "/guide/webui/plugin.md"
         }, {
           "text": "构建应用",
-          "link": "/webui/app.md"
+          "link": "/guide/webui/app.md"
         }]
       }, {
         "text": "进阶",
         "items": [{
           "text": "整合包",
-          "link": "/advanced/bundle.md"
+          "link": "/guide/advanced/bundle.md"
         }, {
           "text": "引导程序",
-          "link": "/advanced/bootstrap.md"
+          "link": "/guide/advanced/bootstrap.md"
         }, {
           "text": "零停机",
-          "link": "/advanced/0dt.md"
+          "link": "/guide/advanced/0dt.md"
         }, {
           "text": "访问权限",
-          "link": "/advanced/permission.md"
+          "link": "/guide/advanced/permission.md"
         }]
       }]
     }
