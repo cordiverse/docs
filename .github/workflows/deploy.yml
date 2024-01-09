@@ -17,7 +17,7 @@ jobs:
       - name: Install
         run: yarn --no-immutable
       - name: Build
-        run: yarn docs:build
+        run: yarn build
         env:
           MEILISEARCH_HOST: ${{ secrets.MEILISEARCH_HOST }}
           MEILISEARCH_READ_KEY: ${{ secrets.MEILISEARCH_READ_KEY }}
