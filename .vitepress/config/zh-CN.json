@@ -8,8 +8,14 @@
         "text": "介绍",
         "link": "/guide/index.md"
       }, {
+        "text": "特性",
+        "link": "/guide/features.md"
+      }, {
         "text": "理念",
         "items": [{
+          "text": "引言",
+          "link": "/guide/philosophy/index.md"
+        }, {
           "text": "可逆的插件系统",
           "link": "/guide/philosophy/disposable.md"
         }, {
