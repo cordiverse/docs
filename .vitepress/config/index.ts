@@ -8,6 +8,10 @@ export default defineConfig({
     'zh-CN': zhCN,
   },
 
+  markdown: {
+    math: true,
+  },
+
   themeConfig: {
     socialLinks: {
       github: 'https://github.com/cordisjs',
