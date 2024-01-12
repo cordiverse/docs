@@ -1,8 +1,14 @@
 {
   "themeConfig": {
-    "nav": [
-      { "text": "指南", "link": "/guide/", "activeMatch": "^/(guide)/" }
-    ],
+    "nav": [{
+      "text": "指南",
+      "link": "/guide/",
+      "activeMatch": "^/(guide)/"
+    }, {
+      "text": "API",
+      "link": "/api/",
+      "activeMatch": "^/(api)/"
+    }],
     "sidebar": {
       "/guide/": [{
         "text": "介绍",
@@ -81,6 +87,40 @@
         }, {
           "text": "访问权限",
           "link": "/guide/advanced/permission.md"
+        }]
+      }],
+      "/api/": [{
+        "text": "总览",
+        "link": "/api/"
+      }, {
+        "text": "核心 API",
+        "items": [{
+          "text": "上下文 (Context)",
+          "link": "/api/core/context.md"
+        }, {
+          "text": "作用域 (EffectScope)",
+          "link": "/api/core/effect.md"
+        }, {
+          "text": "事件系统 (Events)",
+          "link": "/api/core/events.md"
+        }, {
+          "text": "插件管理 (Registry)",
+          "link": "/api/core/registry.md"
+        }]
+      }, {
+        "text": "标准库",
+        "items": [{
+          "text": "网络请求 (HTTP)",
+          "link": "/api/std/http.md"
+        }, {
+          "text": "输出日志 (Logger)",
+          "link": "/api/std/logger.md"
+        }, {
+          "text": "服务器 (Server)",
+          "link": "/api/std/server.md"
+        }, {
+          "text": "计时器 (Timer)",
+          "link": "/api/std/timer.md"
         }]
       }]
     }
