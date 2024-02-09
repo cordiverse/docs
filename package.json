@@ -11,7 +11,7 @@
     "build": "vitepress build ."
   },
   "devDependencies": {
-    "@cordisjs/vitepress": "^3.2.4",
+    "@cordisjs/vitepress": "^3.2.6",
     "@types/node": "^20.10.2",
     "@vueuse/core": "^10.6.1",
     "cross-env": "^7.0.3",
@@ -20,6 +20,6 @@
     "markdown-it-mathjax3": "^4.3.2",
     "sass": "^1.69.5",
     "typescript": "^5.3.2",
-    "vitepress": "1.0.0-rc.36"
+    "vitepress": "1.0.0-rc.40"
   }
 }
