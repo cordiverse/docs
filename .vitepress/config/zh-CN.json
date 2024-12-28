@@ -122,6 +122,25 @@
           "text": "计时器 (Timer)",
           "link": "/api/std/timer.md"
         }]
+      }],
+      "/design/": [{
+        "text": "Cordis",
+        "items": [{
+          "text": "可组合性与插件系统",
+          "link": "/design/composibility.md"
+        }, {
+          "text": "作用与余作用",
+          "link": "/design/effects-coeffects.md"
+        }, {
+          "text": "可逆作用",
+          "link": "/design/revertible-effects.md"
+        }, {
+          "text": "响应式余作用",
+          "link": "/design/reactive-coeffects.md"
+        }, {
+          "text": "上下文模型",
+          "link": "/design/context-model.md"
+        }]
       }]
     }
   }
