@@ -21,12 +21,12 @@ jobs:
       - name: Build
         run: yarn build
       - name: Deploy
-        if: ${{ github.repository == 'cordiverse/docs' && github.ref == 'refs/heads/main' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         uses: peaceiris/actions-gh-pages@v3
         with:
-          personal_token: ${{ secrets.WORKFLOW_TOKEN }}
-          external_repository: koishi-bot/cordis
-          publish_branch: pages
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          external_repository: cordis-bot/cordis-docs
+          publish_branch: main
           publish_dir: .vitepress/dist
           force_orphan: true
           enable_jekyll: true
