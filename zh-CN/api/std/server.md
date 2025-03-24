@@ -217,4 +217,4 @@ res.body = JSON.stringify({
 
 ### route.dispose()
 
-回收副作用。
+卸载路由，回收副作用。

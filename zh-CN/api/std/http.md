@@ -44,7 +44,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **type:** `string` 编码类型
 - **decoder:** `(raw: Response) => any` 解码器
-- 返回值: `() => void`
+- 返回值: `() => void` 回收副作用
 
 添加解码器。
 
@@ -52,7 +52,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **protocols:** `string[]` 协议列表
 - **factory:** `(url: URL) => Dispatcher` 代理工厂
-- 返回值: `() => void`
+- 返回值: `() => void` 回收副作用
 
 添加代理协议。
 
