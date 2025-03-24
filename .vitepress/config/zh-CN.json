@@ -1,6 +1,10 @@
 {
   "themeConfig": {
     "nav": [{
+      "text": "安装",
+      "link": "/manual/",
+      "activeMatch": "^/(manual)/"
+    }, {
       "text": "指南",
       "link": "/guide/",
       "activeMatch": "^/(guide)/"
@@ -10,6 +14,34 @@
       "activeMatch": "^/(api)/"
     }],
     "sidebar": {
+      "/manual/": [{
+        "text": "快速上手",
+        "link": "/manual/index.md"
+      }, {
+        "text": "安装",
+        "items": [{
+          "text": "为 Windows 安装",
+          "link": "/manual/install/windows.md"
+        }, {
+          "text": "为 macOS 安装",
+          "link": "/manual/install/macos.md"
+        }, {
+          "text": "为 Linux 安装",
+          "link": "/manual/install/linux.md"
+        }, {
+          "text": "为 Android 安装",
+          "link": "/manual/install/android.md"
+        }, {
+          "text": "在容器中使用",
+          "link": "/manual/install/docker.md"
+        }, {
+          "text": "创建模板项目",
+          "link": "/manual/install/boilerplate.md"
+        }, {
+          "text": "作为依赖调用",
+          "link": "/manual/install/direct.md"
+        }]
+      }],
       "/guide/": [{
         "text": "介绍",
         "link": "/guide/index.md"
