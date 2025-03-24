@@ -59,3 +59,14 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 ::: tip
 使用示例可以参考 [@cordisjs/plugin-http-socks](https://github.com/cordiverse/http/blob/main/packages/socks/src/index.ts) 插件。
 :::
+
+## 实例事件
+
+### 'http/fetch'(url, init, config, next)
+
+- 触发方式: `waterfall`
+- **url:** `URL` 请求地址
+- **init:** `RequestInit` 请求配置
+- **config:** `RequestInit` 请求配置
+- **next:** `() => Promise<Response>` 下一个中间件
+- 返回值: `Promise<Response>`
