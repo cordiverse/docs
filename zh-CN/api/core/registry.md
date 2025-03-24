@@ -1,1 +1,1 @@
-# 插件系统 (Registry)
+# 插件 (Registry)
