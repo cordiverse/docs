@@ -24,10 +24,12 @@ jobs:
         if: ${{ github.ref == 'refs/heads/main' }}
         uses: peaceiris/actions-gh-pages@v3
         with:
-          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          personal_token: ${{ secrets.WORKFLOW_TOKEN }}
           external_repository: cordis-bot/cordis-docs
           publish_branch: main
           publish_dir: .vitepress/dist
           force_orphan: true
           enable_jekyll: true
           commit_message: '[skip ci] deploy'
+          user_name: 'cordis-bot'
+          user_email: 'bot.cordis@gmail.com'
