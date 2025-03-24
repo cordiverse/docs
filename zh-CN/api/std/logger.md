@@ -48,11 +48,11 @@ class WebUIService extends Service {}
 
 ## 实例方法
 
-### ctx.logger[method](format, ...param)
+### ctx.logger[method](format, ...params)
 
 - **method:** [`Method`](#method-level) 日志类型
 - **format:** `string` 格式化字符串
-- **param:** `any[]` 格式化参数
+- **params:** `any[]` 格式化参数
 
 输出日志。格式化字符串的使用方法与 [`console.log`](https://developer.mozilla.org/zh-CN/docs/Web/API/Console/log) 类似。
 

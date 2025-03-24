@@ -1,1 +1,1 @@
-# 作用域 (Scope)
+# 作用域 (EffectScope)

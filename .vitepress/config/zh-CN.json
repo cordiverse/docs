@@ -98,6 +98,9 @@
           "text": "上下文 (Context)",
           "link": "/api/core/context.md"
         }, {
+          "text": "作用域 (EffectScope)",
+          "link": "/api/core/scope.md"
+        }, {
           "text": "事件 (Events)",
           "link": "/api/core/events.md"
         }, {
@@ -107,8 +110,8 @@
           "text": "插件 (Registry)",
           "link": "/api/core/registry.md"
         }, {
-          "text": "作用域 (Scope)",
-          "link": "/api/core/scope.md"
+          "text": "服务 (Service)",
+          "link": "/api/core/service.md"
         }]
       }, {
         "text": "标准库",

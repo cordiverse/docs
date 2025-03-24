@@ -27,8 +27,53 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 
 ## 实例方法
 
+::: tip
+通常来说你不需要直接调用这些方法，它们更多地是为框架开发者设计的。
+:::
+
 ### ctx.extend(meta)
 
-### ctx.intercept(meta)
+- **meta:** `object`
+- 返回值: `this`
 
-### ctx.isolate(meta)
+构造一个以当前上下文为原型的新上下文实例，新实例拥有 `meta` 上的属性。
+
+### ctx.intercept(name, config)
+
+- **name:** `string` 服务名称
+- **config:** `object` 配置拦截
+- 返回值: `this`
+
+为 `name` 服务添加一层配置拦截，返回新的上下文实例。
+
+### ctx.isolate(name, label?)
+
+- **name:** `string` 服务名称
+- **label:** `symbol` 隔离域符号
+- 返回值: `this`
+
+创建一个针对 `name` 服务的隔离域，返回新的上下文实例。
+
+<!-- ## 实例属性 {#instance-properties}
+
+::: tip
+通常来说你不需要直接访问这些属性，它们更多地是为框架开发者设计的。
+:::
+
+### ctx[Context.events]
+
+### ctx[Context.intercept]
+
+### ctx[Context.internal]
+
+### ctx[Context.isolate]
+
+### ctx[Context.store] -->
+
+## 静态属性
+
+<!-- 已经展示在 [实例属性](#instance-properties) 部分的符号不再重复列出。 -->
+
+### Context.effect
+
+### Context.filter
