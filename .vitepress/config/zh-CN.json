@@ -41,6 +41,18 @@
           "text": "作为依赖调用",
           "link": "/manual/install/direct.md"
         }]
+      }, {
+        "text": "控制台",
+        "items": [{
+          "text": "认识控制台",
+          "link": "/manual/console/index.md"
+        }, {
+          "text": "插件管理",
+          "link": "/manual/console/manager.md"
+        }, {
+          "text": "插件市场",
+          "link": "/manual/console/market.md"
+        }]
       }],
       "/guide/": [{
         "text": "介绍",
@@ -91,7 +103,7 @@
           "link": "/guide/loader/hmr.md"
         }]
       }, {
-        "text": "客户端",
+        "text": "控制台",
         "items": [{
           "text": "网页控制台",
           "link": "/guide/webui/index.md"
@@ -106,19 +118,13 @@
           "link": "/guide/webui/app.md"
         }]
       }, {
-        "text": "进阶",
+        "text": "应用",
         "items": [{
           "text": "整合包",
-          "link": "/guide/advanced/bundle.md"
+          "link": "/guide/app/bundle.md"
         }, {
-          "text": "引导程序",
-          "link": "/guide/advanced/bootstrap.md"
-        }, {
-          "text": "零停机",
-          "link": "/guide/advanced/0dt.md"
-        }, {
-          "text": "访问权限",
-          "link": "/guide/advanced/permission.md"
+          "text": "Cirno 开发",
+          "link": "/guide/app/cirno.md"
         }]
       }],
       "/api/": [{
