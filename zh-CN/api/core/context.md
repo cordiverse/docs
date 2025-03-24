@@ -8,18 +8,23 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 - [`ctx.debounce`](../std/timer.md#ctx-debounce)
 - [`ctx.emit`](./events.md#ctx-emit)
 - [`ctx.events`](../events.md)
+- [`ctx.get`](./reflect.md#ctx-get)
 - [`ctx.http`](../std/http.md)
 - [`ctx.interval`](../std/timer.md#ctx-interval)
 - [`ctx.inject`](./registry.md#ctx-inject)
 - [`ctx.loader`](../std/loader.md)
 - [`ctx.logger`](../std/logger.md)
+- [`ctx.mixin`](./reflect.md#ctx-mixin)
 - [`ctx.on`](./events.md#ctx-on)
 - [`ctx.parallel`](./events.md#ctx-parallel)
 - [`ctx.plugin`](./registry.md#ctx-plugin)
+- [`ctx.provide`](./reflect.md#ctx-provide)
+- [`ctx.reflect`](../reflect.md)
 - [`ctx.registry`](../registry.md)
 - [`ctx.scope`](./registry.md#effectscope)
 - [`ctx.serial`](./events.md#ctx-serial)
 - [`ctx.server`](../std/server.md)
+- [`ctx.set`](./reflect.md#ctx-set)
 - [`ctx.timeout`](../std/timer.md#ctx-timeout)
 - [`ctx.timer`](../std/timer.md)
 - [`ctx.throttle`](../std/timer.md#ctx-throttle)
@@ -74,6 +79,12 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 
 <!-- 已经展示在 [实例属性](#instance-properties) 部分的符号不再重复列出。 -->
 
-### Context.effect
+<!-- ### Context.effect -->
 
 ### Context.filter
+
+- **类型:** `symbol`
+
+任何对象如果拥有该属性，它的类型应当是 `(ctx: Context) => boolean`。
+
+这个函数将用于过滤事件和其他功能的触发上下文。

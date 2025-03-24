@@ -48,7 +48,7 @@ class WebUIService extends Service {}
 
 ## 实例方法
 
-### ctx.logger[method](format, ...params)
+### ctx.logger\[method](format, ...params)
 
 - **method:** [`Method`](#method-level) 日志类型
 - **format:** `string` 格式化字符串

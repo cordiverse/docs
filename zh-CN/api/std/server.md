@@ -15,7 +15,7 @@
 
 ## 实例方法
 
-### ctx.server[method](path, middleware)
+### ctx.server\[method](path, middleware)
 
 - **method:** `string` 请求方法，如 `get`, `post` 等
 - **middleware:** `Middleware` 中间件
