@@ -8,9 +8,9 @@
 
 ### ctx.http(url, init)
 
-### ctx.http.get(url, init)
-### ctx.http.delete(url, init)
-### ctx.http.head(url, init)
+### ctx.http.get(url, init?)
+### ctx.http.delete(url, init?)
+### ctx.http.head(url, init?)
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置
@@ -22,9 +22,9 @@
 
 HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web/API/Headers) 对象。
 
-### ctx.http.post(url, init)
-### ctx.http.put(url, init)
-### ctx.http.patch(url, init)
+### ctx.http.post(url, init?)
+### ctx.http.put(url, init?)
+### ctx.http.patch(url, init?)
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置
@@ -32,7 +32,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 发送 POST / PUT / PATCH 请求。返回值的类型取决于 `init.decoder`。
 
-### ctx.http.ws(url, init)
+### ctx.http.ws(url, init?)
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置

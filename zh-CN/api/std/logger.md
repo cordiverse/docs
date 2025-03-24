@@ -56,9 +56,9 @@ class WebUIService extends Service {}
 
 输出日志。格式化字符串的使用方法与 [`console.log`](https://developer.mozilla.org/zh-CN/docs/Web/API/Console/log) 类似。
 
-### ctx.logger(name)
+### ctx.logger(name?)
 
-- **name:** `string` 日志名称
+- **name:** `string` 日志名称，默认为 [`config.name`](#config-name)
 - 返回值: `Logger`
 
 创建带有给定名称的日志实例。此方法返回的日志实例可以进一步调用上述方法。

@@ -113,6 +113,9 @@
           "text": "网络请求 (HTTP)",
           "link": "/api/std/http.md"
         }, {
+          "text": "加载器 (Loader)",
+          "link": "/api/std/loader.md"
+        }, {
           "text": "输出日志 (Logger)",
           "link": "/api/std/logger.md"
         }, {
