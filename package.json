@@ -12,7 +12,7 @@
     "build": "vitepress build ."
   },
   "devDependencies": {
-    "@cordisjs/vitepress": "^4.1.0",
+    "@cordisjs/vitepress": "^4.1.1",
     "@types/node": "^22.13.11",
     "@vueuse/core": "^13.0.0",
     "cross-env": "^7.0.3",

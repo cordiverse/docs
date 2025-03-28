@@ -14,7 +14,7 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 - [`ctx.inject`](./registry.md#ctx-inject)
 - [`ctx.loader`](../std/loader.md)
 - [`ctx.logger`](../std/logger.md)
-- [`ctx.mixin`](./reflect.md#ctx-mixin)
+  <!-- - [`ctx.mixin`](./reflect.md#ctx-mixin) -->
 - [`ctx.on`](./events.md#ctx-on)
 - [`ctx.parallel`](./events.md#ctx-parallel)
 - [`ctx.plugin`](./registry.md#ctx-plugin)

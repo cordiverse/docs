@@ -22,10 +22,10 @@
 
 声明当前上下文提供的服务。
 
-### ctx.mixin(name, mixin) <badge type="warning">实验性</badge>
+<!-- ### ctx.mixin(name, mixin) <badge type="warning">实验性</badge>
 
 - **name:** `string` 服务名称
 - **mixin:** `string[] | object` 混入对象
 - **返回值:** `() => void` 回收副作用
 
-将服务上的属性或方法混入到上下文或其他服务中。
+将服务上的属性或方法混入到上下文或其他服务中。 -->

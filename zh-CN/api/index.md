@@ -2,7 +2,7 @@
 
 ## 核心 API
 
-核心 API 可以直接通过 `cordis` 或者 `@cordisjs/core` 引入。
+核心 API 可以直接通过 `cordis` 引入。
 
 - [上下文 (Context)](./core/context.md)
 - [事件 (Events)](./core/events.md)

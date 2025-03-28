@@ -71,23 +71,20 @@ const enum ScopeStatus {
 
 - **callback:** `() => Effect` 回调函数
 - **label:** `string` 标签
-- **返回值:** `() => Promise<void>` 回收副作用
+- **返回值:** `Disposable & PromiseLike<Disposable>` 回收副作用
 
 `callback` 的返回值类型如下：
 
 ```ts
-type Disposable = () => Awaitable<void>
+type Disposable = () => void | Promise<void>
 type Effect =
-  | Awaitable<Disposable>
-  | Iterable<Disposable>
-  | AsyncIterable<Disposable>
+  | Disposable
+  | Promise<Disposable>
+  | Iterable<Disposable, void, void>
+  | AsyncIterable<Disposable, void, void>
 ```
 
-执行 callback，收集其产生的副作用。返回的函数可用于回收副作用。
-
-::: danger
-异步函数和异步迭代器尚未支持。
-:::
+执行 `callback`，收集其产生的副作用。返回的函数可用于回收副作用。
 
 ### scope.update(config)
 
