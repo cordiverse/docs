@@ -19,9 +19,7 @@
 - **thisArg:** `any` 事件监听器的 `this` 参数
 - **event:** `string` 事件名称
 - **args:** `any[]` 事件参数
-- **返回值:**
-  - `emit` 时为 `void`
-  - `parallel` 时为 `Promise<void>`
+- **返回值:** `void | Promise<void>`
 
 同时触发所有 `event` 事件的能够匹配 `thisArg` 对象的监听器。
 
@@ -33,9 +31,7 @@
 - **thisArg:** `any` 事件监听器的 `this` 参数
 - **event:** `string` 事件名称
 - **args:** `any[]` 事件参数
-- **返回值:**
-  - `bail` 时为 `boolean`
-  - `serial` 时为 `Promise<boolean>`
+- **返回值:** `any`
 
 依次触发所有 `event` 事件的能够匹配 `thisArg` 对象的监听器。一旦某个监听器返回除 `false`, `null`, `undefined` 以外的值，将会停止后续监听器的执行并立即返回这个值。
 
@@ -60,31 +56,17 @@
 插件被加载或卸载时触发。
 
 ### 'internal/error'(format, ...params)
+### 'internal/warn'(format, ...params)
+### 'internal/info'(format, ...params)
 
 - **触发方式:** `emit`
 - **this:** [`Context`](./context.md) 上下文实例
 - **format:** `string` 格式化字符串
 - **params:** `any[]` 格式化参数
 
-出现错误时触发。
+出现错误 / 警告 / 信息时触发。
 
-### 'internal/warning'(format, ...params)
-
-- **触发方式:** `emit`
-- **this:** [`Context`](./context.md) 上下文实例
-- **format:** `string` 格式化字符串
-- **params:** `any[]` 格式化参数
-
-出现警告时触发。
-
-### 'internal/update'(scope, config)
-
-- **触发方式:** `bail`
-- **scope:** [`EffectScope`](./registry.md#effectscope) 插件作用域
-- **config:** `any` 新的插件配置
-- **返回值:** `boolean`
-
-插件配置更新时触发。返回 `true` 表示不需要重启插件。
+如果没有注册对应的监听器，将会调用默认的 `console.error` / `console.warn` / `console.info` 进行输出。
 
 ### 'internal/dispatch'(mode, event, args, thisArg?)
 
@@ -99,3 +81,12 @@
 ```ts
 type DispatchMode = 'emit' | 'bail' | 'parallel' | 'serial' | 'waterfall'
 ```
+
+### 'internal/update'(scope, config) <badge type="warning">实验性</badge>
+
+- **触发方式:** `bail`
+- **scope:** [`EffectScope`](./registry.md#effectscope) 插件作用域
+- **config:** `any` 新的插件配置
+- **返回值:** `boolean`
+
+插件配置更新时触发。返回 `true` 表示不需要重启插件。

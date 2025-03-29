@@ -1,6 +1,6 @@
 # 插件配置
 
-在上一节中，我们已经了解了插件的本质是一个接受了上下文和配置项的函数。但仅仅是接受任意格式的输入是不够的，我们还需要对配置项进行一些约束，以确保插件能够正常运行。为此，我们开发了 [schemastery](https://github.com/shigma/schemastery) 这个工具，并将它集成到了 Koishi 中。这个工具可以帮助你：
+在上一节中，我们已经了解了插件的本质是一个接受了上下文和配置项的函数。但仅仅是接受任意格式的输入是不够的，我们还需要对配置项进行一些约束，以确保插件能够正常运行。为此，我们开发了 [schemastery](https://github.com/shigma/schemastery) 这个工具，并将它集成到了 Cordis 中。这个工具可以帮助你：
 
 - 验证某个配置项是否合法
 - 为可缺省的配置项提供默认值
@@ -39,7 +39,7 @@ export function apply(ctx: Context, config: Config) {
 
 ## 描述类型信息
 
-除了 `string`, `number`, `boolean` 等类型外，Koishi 同样支持 `array`, `dict`, `object` 等复合类型。你可以组合使用它们来构造出更复杂的配置项。
+除了 `string`, `number`, `boolean` 等类型外，Cordis 同样支持 `array`, `dict`, `object` 等复合类型。你可以组合使用它们来构造出更复杂的配置项。
 
 ```ts
 Schema.object({

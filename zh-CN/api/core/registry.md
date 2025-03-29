@@ -57,6 +57,8 @@ ctx.plugin({
 
 插件加载状态。可能的取值如下：
 
+- **PENDING:** 插件未加载
+
 ```ts
 const enum ScopeStatus {
   PENDING = 0,
@@ -64,8 +66,13 @@ const enum ScopeStatus {
   ACTIVE = 2,
   FAILED = 3,
   DISPOSED = 4,
+  UNLOADING = 5,
 }
 ```
+
+各个状态之间的转换关系如下图所示：
+
+![scope-status](/scope-status.svg)
 
 ### scope.effect(callback, label?)
 
