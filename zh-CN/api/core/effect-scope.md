@@ -2,42 +2,18 @@
 
 `EffectScope` 包含与插件作用域相关的 API。你可以通过 `ctx.scope` 获取当前上下文的作用域，也可以通过 `ctx.plugin()` 创建新的作用域。
 
-## 实例方法
+## 运行状态 {#status}
 
-### await scope
+插件运行状态有以下可能值：
 
-等待插件加载完成。
-
-### scope.ctx
-
-- **类型:** [`Context`](./context.md)
-
-插件作用域下的根上下文。
-
-### scope.config
-
-- **类型:** `any`
-
-插件配置。
-
-### scope.status
-
-- **类型:** `ScopeStatus`
-
-插件加载状态。可能的取值如下：
-
-- **PENDING:** 插件未加载
-
-```ts
-const enum ScopeStatus {
-  PENDING = 0,
-  LOADING = 1,
-  ACTIVE = 2,
-  FAILED = 3,
-  DISPOSED = 4,
-  UNLOADING = 5,
-}
-```
+| 名称 | 值 | 描述 |
+| ---- | -- | ---- |
+| PENDING | 0 | 等待依赖 |
+| LOADING | 1 | 正在加载 |
+| ACTIVE | 2 | 加载完成 |
+| FAILED | 3 | 加载或卸载失败 |
+| DISPOSED | 4 | 已被移除 |
+| UNLOADING | 5 | 正在卸载 |
 
 各个状态之间的转换关系如下图所示：
 
@@ -60,6 +36,43 @@ const enum ScopeStatus {
   <diagram-link :path="[{ id: 'pending', position: 'left' }, { x: -260, y: 0 }, { x: -260, y: 180 }, { id: 'disposed', position: 'left' }]"/>
   <diagram-link :path="[{ id: 'failed', position: 'right' }, { x: 420, y: 0 }, { x: 420, y: 180 }, { id: 'disposed', position: 'right' }]"/>
 </diagram>
+
+下面是对各个状态及其转换关系的详细说明：
+
+- 对于正常运行的插件，其状态可能会在 `PENDING` 和 `ACTIVE` 之间往返。
+  - `PENDING` 是所有插件的初始状态，表示插件无法访问到所需的全部依赖。
+  - `ACTIVE` 表示插件已经顺利加载完成。
+  - 作用域会持续监听所有依赖的变动。一旦所有的依赖都可用 (或者插件没有依赖)，插件会经由 `LOADING` 进入 `ACTIVE` 状态。对于已经处于 `ACTIVE` 状态的插件，如果某些依赖变得不可用，插件会经由 `UNLOADING` 再次进入 `PENDING` 状态。
+
+- 插件的 `LOADING` 和 `UNLOADING` 状态存在惰性。
+  - 如果某个插件处于 `LOADING` 状态，此时某些依赖变得不可用，则该插件会在加载到下一个 [检查点](#TODO) 后再进入 `UNLOADING` 状态；如果在此期间依赖再次可用 (并且跟之前相同)，则插件将会在加载完成后正常进入 `ACTIVE` 状态。
+  - 反之，如果某个插件处于 `UNLOADING` 状态，此时所有依赖变得可用，则该插件也会等待整个 `UNLOADING` 过程完成后再进入 `LOADING` 状态；如果在此期间依赖再次不可用，则插件将会在卸载完成后正常进入 `PENDING` 状态。
+  - 我们将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被确认、执行或丢弃。
+
+- 当 `LOADING` 或 `UNLOADING` 执行过程中发生错误，插件会回收所有残存的副作用，随后进入 `FAILED` 状态。插件无法从此状态恢复到上述正常流程中。
+- 当插件被 [移除](#scope-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。
+
+## 实例属性
+
+### scope.ctx
+
+- **类型:** [`Context`](./context.md)
+
+插件作用域的根上下文。
+
+### scope.config
+
+- **类型:** `any`
+
+插件配置。
+
+### scope.status
+
+- **类型:** [`ScopeStatus`](#status)
+
+插件运行状态。
+
+## 实例方法
 
 ### scope.effect(callback, label?) <badge>混入</badge>
 
@@ -84,16 +97,35 @@ type Effect =
 
 - **config:** `any` 新的插件配置
 
-更新插件配置。如有必要，插件会重新加载。
+更新插件配置。
 
-会触发 [`internal/update`](./events.md#internal-update) 事件。
+插件可能会因此被卸载并重新加载，取决于 [`internal/update`](./events.md#internal-update) 事件的处理。
 
 ### scope.restart() <badge type="warning">实验性</badge>
 
-回收副作用并重新加载插件。
+卸载并重新加载插件。
 
 ### scope.dispose()
 
 - **返回值:** `Promise<void>`
 
-卸载插件，回收副作用。
+卸载并移除插件。
+
+### scope.then(onFulfilled, onRejected)
+
+- **onFulfilled:** `() => void` 兑现时的回调函数
+- **onRejected:** `(reason: any) => void` 拒绝时的回调函数
+- **返回值:** `Promise<void>`
+
+等待当前插件进入 `LOADING` 或 `UNLOADING` 以外的状态 (即非惰性状态)。
+
+如果该状态是 `FAILED`，返回的 Promise 会被拒绝。
+
+::: tip
+一种常见的用法是等待某个插件的加载完成 (如果失败则抛出错误)：
+
+```ts
+// 这里的 await 会自动调用 .then() 方法
+await ctx.plugin(plugin)
+```
+:::

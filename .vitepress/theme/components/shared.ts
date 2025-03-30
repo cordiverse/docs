@@ -24,11 +24,12 @@ export interface LinkProps {
 
 export interface DiagramProps {
   node: NodeProps
-  strokeWidth: number
-  roundRadius: number
+  strokeWidth?: number
+  roundRadius?: number
 }
 
 const PADDING = 20
+const MAX_SCALE = 0.875
 
 export class Diagram {
   static key = Symbol('Diagram') as InjectionKey<Diagram>
@@ -93,12 +94,14 @@ export class Diagram {
     bottom += PADDING
     const width = right - left
     const height = bottom - top
-    const viewBox = `${left} ${top} ${width} ${height}`
-    const show = width !== Infinity && height !== Infinity
-    const style = {
-      maxWidth: `${width}px`, 
-      margin: `-${(PADDING / height / 2 * 100).toFixed(2)}% 0`,
+    const show = width !== -Infinity && height !== -Infinity
+    const viewBox = show ? `${left} ${top} ${width} ${height}` : '0 0 0 0'
+    const innerStyle = {
+      margin: `-${(PADDING / width * 100).toFixed(2)}% 0`,
     }
-    return { show, viewBox, style }
+    const outerStyle = {
+      maxWidth: `${width * MAX_SCALE}px`,
+    }
+    return { viewBox, innerStyle, outerStyle }
   })
 }

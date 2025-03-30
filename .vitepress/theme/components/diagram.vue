@@ -1,12 +1,13 @@
 <template>
   <p class="diagram">
-    <svg
-      v-if="diagram.bounds.value.show"
-      :viewBox="diagram.bounds.value.viewBox"
-      :style="diagram.bounds.value.style"
-    >
-      <slot />
-    </svg>
+    <div class="diagram-wrapper" :style="diagram.bounds.value.outerStyle">
+      <svg
+        :viewBox="diagram.bounds.value.viewBox"
+        :style="diagram.bounds.value.innerStyle"
+      >
+        <slot />
+      </svg>
+    </div>
   </p>
 </template>
 
@@ -30,8 +31,14 @@ provide(Diagram.key, diagram)
 
 <style lang="scss" scoped>
 
-p {
-  padding: 1px;
+.diagram {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0;
+}
+
+.diagram-wrapper {
+  width: 100%;
 }
 
 svg {
