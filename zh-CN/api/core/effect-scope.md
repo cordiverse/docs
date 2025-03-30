@@ -47,7 +47,7 @@
 - 插件的 `LOADING` 和 `UNLOADING` 状态存在惰性。
   - 如果某个插件处于 `LOADING` 状态，此时某些依赖变得不可用，则该插件会在加载到下一个 [检查点](#TODO) 后再进入 `UNLOADING` 状态；如果在此期间依赖再次可用 (并且跟之前相同)，则插件将会在加载完成后正常进入 `ACTIVE` 状态。
   - 反之，如果某个插件处于 `UNLOADING` 状态，此时所有依赖变得可用，则该插件也会等待整个 `UNLOADING` 过程完成后再进入 `LOADING` 状态；如果在此期间依赖再次不可用，则插件将会在卸载完成后正常进入 `PENDING` 状态。
-  - 我们将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被确认、执行或丢弃。
+  - 我们因此将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被执行或丢弃。
 
 - 当 `LOADING` 或 `UNLOADING` 执行过程中发生错误，插件会回收所有残存的副作用，随后进入 `FAILED` 状态。插件无法从此状态恢复到上述正常流程中。
 - 当插件被 [移除](#scope-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。
@@ -80,6 +80,8 @@
 - **label:** `string` 标签
 - **返回值:** `Disposable & PromiseLike<Disposable>` 回收副作用
 
+立即执行 `callback` 并收集其产生的副作用。返回的函数可用于回收副作用。
+
 `callback` 的返回值类型如下：
 
 ```ts
@@ -91,7 +93,47 @@ type Effect =
   | AsyncIterable<Disposable, void, void>
 ```
 
-执行 `callback`，收集其产生的副作用。返回的函数可用于回收副作用。
+当 `callback` 同步或异步地返回函数时，该函数会被视为副作用回收。当 `callback` 返回同步或异步的迭代器时，迭代器中的每一个 `yield` 都应该返回一个函数，视为这一阶段的副作用回收。存在多个副作用回收函数时，返回的函数将会倒序且异步地执行每一个副作用回收函数。
+
+```ts
+const dispose = scope.effect(function* () {
+  yield () => console.log('副作用 1')
+  yield async () => console.log('副作用 2')
+})
+
+await dispose() // 依次输出：副作用 2, 副作用 1
+```
+
+如果 `callback` 同步地返回函数 (注意不是返回同步的函数) 或返回迭代器，则此方法返回时 `callback` 已经被完全执行完毕，并且其抛出的错误也会被原样抛出。
+
+如果 `callback` 异步地返回函数 (注意不是返回异步的函数) 或返回异步迭代器，则此方法返回时 `callback` 可能尚未被执行完毕，并且其中的错误也不会被抛出。你可以通过 `await` 这个返回值来等待 `callback` 的异步执行，它会返回一个新的 `Disposable` 函数。
+
+```ts
+const dispose = scope.effect(callback)
+await dispose() // 等待异步 callback 执行完成，然后回收副作用
+```
+
+```ts
+const dispose = await scope.effect(callback)
+                // ^ 等待异步 callback 执行完成
+await dispose() // 回收副作用
+```
+
+特别地，如果 `callback` 返回异步迭代器，则调用返回的副作用回收函数时，该迭代器可能尚未迭代完毕。此时迭代器将会等待执行到下一个 `yield` 处，随后回收到此为止的副作用。
+
+```ts
+const dispose = scope.effect(async function* () {
+  await sleep(1000)
+  yield () => console.log('副作用 1')
+  await sleep(1000)
+  yield () => console.log('副作用 2')
+  await sleep(1000)
+  yield () => console.log('副作用 3')
+})
+
+await sleep(1500) // 此时上述第二个 sleep(1000) 尚未执行完毕
+await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
+```
 
 ### scope.update(config)
 
