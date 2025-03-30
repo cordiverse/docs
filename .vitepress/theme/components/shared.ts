@@ -94,8 +94,11 @@ export class Diagram {
     const width = right - left
     const height = bottom - top
     const viewBox = `${left} ${top} ${width} ${height}`
-    const margin = `-${(PADDING / height / 2 * 100).toFixed(2)}% 0`
-    console.log(PADDING, height)
-    return { left, top, right, bottom, width, height, viewBox, margin }
+    const show = width !== Infinity && height !== Infinity
+    const style = {
+      maxWidth: `${width}px`, 
+      margin: `-${(PADDING / height / 2 * 100).toFixed(2)}% 0`,
+    }
+    return { show, viewBox, style }
   })
 }

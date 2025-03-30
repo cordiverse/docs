@@ -1,8 +1,9 @@
 <template>
   <p class="diagram">
     <svg
+      v-if="diagram.bounds.value.show"
       :viewBox="diagram.bounds.value.viewBox"
-      :style="{ maxWidth: `${diagram.bounds.value.width}px`, margin: diagram.bounds.value.margin }"
+      :style="diagram.bounds.value.style"
     >
       <slot />
     </svg>

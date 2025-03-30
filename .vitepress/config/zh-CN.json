@@ -136,6 +136,9 @@
           "text": "上下文 (Context)",
           "link": "/api/core/context.md"
         }, {
+          "text": "作用域 (EffectScope)",
+          "link": "/api/core/effect-scope.md"
+        }, {
           "text": "事件 (Events)",
           "link": "/api/core/events.md"
         }, {

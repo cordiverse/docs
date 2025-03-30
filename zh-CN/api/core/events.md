@@ -1,5 +1,7 @@
 # 事件 (Events)
 
+`ctx.events` 是内置服务，包含与事件系统相关的 API。
+
 ## 实例方法
 
 ### ctx.on(event, listener, options?)
@@ -51,7 +53,7 @@
 ### 'internal/plugin'(scope)
 
 - **触发方式:** `emit`
-- **scope:** [`EffectScope`](./registry.md#effectscope) 插件作用域
+- **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
 
 插件被加载或卸载时触发。
 
@@ -85,7 +87,7 @@ type DispatchMode = 'emit' | 'bail' | 'parallel' | 'serial' | 'waterfall'
 ### 'internal/update'(scope, config) <badge type="warning">实验性</badge>
 
 - **触发方式:** `bail`
-- **scope:** [`EffectScope`](./registry.md#effectscope) 插件作用域
+- **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
 - **config:** `any` 新的插件配置
 - **返回值:** `boolean`
 
