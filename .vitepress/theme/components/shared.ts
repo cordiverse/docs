@@ -25,7 +25,10 @@ export interface LinkProps {
 export interface DiagramProps {
   node: NodeProps
   strokeWidth: number
+  roundRadius: number
 }
+
+const PADDING = 20
 
 export class Diagram {
   static key = Symbol('Diagram') as InjectionKey<Diagram>
@@ -84,9 +87,15 @@ export class Diagram {
         bottom = Math.max(bottom, y)
       }
     }
+    left -= PADDING
+    top -= PADDING
+    right += PADDING
+    bottom += PADDING
     const width = right - left
     const height = bottom - top
-    const viewBox = `${left - 20} ${top - 20} ${width + 40} ${height + 40}`
-    return { left, top, right, bottom, width, height, viewBox }
+    const viewBox = `${left} ${top} ${width} ${height}`
+    const margin = `-${(PADDING / height / 2 * 100).toFixed(2)}% 0`
+    console.log(PADDING, height)
+    return { left, top, right, bottom, width, height, viewBox, margin }
   })
 }

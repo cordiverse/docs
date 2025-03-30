@@ -72,7 +72,25 @@ const enum ScopeStatus {
 
 各个状态之间的转换关系如下图所示：
 
-![scope-status](/scope-status.svg)
+<diagram :node="{ width: 120, height: 60 }">
+  <diagram-node id="loading" :x="0" :y="-80">LOADING</diagram-node>
+  <diagram-node id="pending" :x="-160" :y="0">PENDING</diagram-node>
+  <diagram-node id="active" :x="160" :y="0">ACTIVE</diagram-node>
+  <diagram-node id="failed" :x="320" :y="0">FAILED</diagram-node>
+  <diagram-node id="unloading" :x="0" :y="80">UNLOADING</diagram-node>
+  <diagram-node id="disposed" :x="0" :y="180">DISPOSED</diagram-node>
+  <diagram-link :path="[{ id: 'pending', position: 'top' }, { x: -160, y: -80 }, { id: 'loading', position: 'left' }]"/>
+  <diagram-link :path="[{ id: 'loading', position: 'right' }, { x: 160, y: -80 }, { id: 'active', position: 'top' }]"/>
+  <diagram-link :path="[{ id: 'active', position: 'bottom' }, { x: 160, y: 80 }, { id: 'unloading', position: 'right' }]"/>
+  <diagram-link :path="[{ id: 'unloading', position: 'left' }, { x: -160, y: 80 }, { id: 'pending', position: 'bottom' }]"/>
+  <diagram-link :path="[{ id: 'loading', position: 'bottom' }, { id: 'unloading', position: 'top' }]"/>
+  <diagram-link :path="[{ id: 'unloading', position: 'top' }, { id: 'loading', position: 'bottom' }]"/>
+  <diagram-link :path="[{ id: 'loading', position: 'right' }, { x: 320, y: -80 }, { id: 'failed', position: 'top' }]"/>
+  <diagram-link :path="[{ id: 'unloading', position: 'right' }, { x: 320, y: 80 }, { id: 'failed', position: 'bottom' }]"/>
+  <diagram-link :path="[{ id: 'unloading', position: 'bottom' }, { id: 'disposed', position: 'top' }]"/>
+  <diagram-link :path="[{ id: 'pending', position: 'left' }, { x: -260, y: 0 }, { x: -260, y: 180 }, { id: 'disposed', position: 'left' }]"/>
+  <diagram-link :path="[{ id: 'failed', position: 'right' }, { x: 420, y: 0 }, { x: 420, y: 180 }, { id: 'disposed', position: 'right' }]"/>
+</diagram>
 
 ### scope.effect(callback, label?)
 

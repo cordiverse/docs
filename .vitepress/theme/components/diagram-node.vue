@@ -8,8 +8,8 @@
       fill="none"
       stroke="currentcolor"
       :stroke-width="diagram.props.strokeWidth"
-      :rx="9"
-      :ry="9"
+      :rx="diagram.props.roundRadius"
+      :ry="diagram.props.roundRadius"
     />
     <foreignObject
       :x="bounds.left"
@@ -63,7 +63,7 @@ const bounds = computed(() => {
   width: 100%;
   height: 100%;
   font-size: 16px;
-  border-radius: 9px;
+  border-radius: 10px;
 }
 
 </style>
