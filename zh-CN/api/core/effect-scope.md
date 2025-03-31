@@ -43,6 +43,7 @@
   - `PENDING` 是所有插件的初始状态，表示插件无法访问到所需的全部依赖。
   - `ACTIVE` 表示插件已经顺利启用完成。
   - 作用域会持续监听所有依赖的变动。一旦所有的依赖都可用 (或者插件没有依赖)，插件会经由 `LOADING` 进入 `ACTIVE` 状态。对于已经处于 `ACTIVE` 状态的插件，如果某些依赖变得不可用，插件会经由 `UNLOADING` 再次进入 `PENDING` 状态。
+  - 除了依赖变动外，配置更新也可能导致插件的状态在 `PENDING` 和 `ACTIVE` 之间往返。
 
 - 插件的 `LOADING` 和 `UNLOADING` 状态具有惰性。
   - 如果某个插件处于 `LOADING` 状态，此时某些依赖变得不可用，则该插件会在启用到下一个 [检查点](#TODO) 后再进入 `UNLOADING` 状态；如果在此期间依赖再次可用 (并且跟之前相同)，则插件将会在启用完成后正常进入 `ACTIVE` 状态。
@@ -157,11 +158,11 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 
 更新插件配置。
 
-插件可能会因此被停用并重新启用，取决于 [`internal/update`](./events.md#internal-update) 事件的处理。
+默认情况下，插件会检测新旧配置是否 `deepEqual`，如果发生了变化，则会停用并重新启用作用域。可以通过 [`internal/update`](./events.md#internal-update) 事件来手动控制这一行为。
 
 ### scope.restart() <badge type="warning">实验性</badge>
 
-停用并重新启用插件。
+停用并重新启用作用域。
 
 ### scope.dispose()
 
@@ -184,7 +185,11 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 ::: tip
 一种常见的用法是等待某个插件启用完成 (如果失败则抛出错误)：
 
-```ts
+```ts twoslash
+import { Context } from 'cordis'
+declare const ctx: Context
+declare const plugin: () => void
+// ---cut---
 // 这里的 await 会自动调用 .then() 方法
 await ctx.plugin(plugin)
 ```

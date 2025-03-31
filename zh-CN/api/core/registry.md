@@ -20,7 +20,12 @@
 
 加载一个存在服务依赖的插件。实际上是下面写法的语法糖：
 
-```ts
+```ts twoslash
+import { Context } from 'cordis'
+declare const ctx: Context
+declare const inject: string[]
+declare const callback: () => void
+// ---cut---
 ctx.plugin({
   inject,
   apply: callback,

@@ -23,6 +23,8 @@
     "vitepress": "2.0.0-alpha.4"
   },
   "dependencies": {
+    "@cordisjs/plugin-http": "^1.1.0",
+    "@cordisjs/plugin-server": "^1.2.0",
     "cordis": "^4.0.0-beta.0"
   }
 }

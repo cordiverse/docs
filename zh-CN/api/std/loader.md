@@ -8,7 +8,10 @@
 
 ## 配置单元 {#entry-options}
 
-```ts
+```ts twoslash
+import { Inject } from 'cordis'
+import { Dict } from 'cosmokit'
+// ---cut---
 interface EntryOptions {
   id: string
   name: string

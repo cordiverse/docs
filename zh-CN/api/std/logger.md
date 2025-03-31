@@ -31,7 +31,9 @@ Logger 服务提供了 5 种日志类型：
 
 插件作者可以为插件指定一个默认的日志名称。例如：
 
-```ts
+```ts twoslash
+import { Inject, Service } from 'cordis'
+// ---cut---
 // 默认的日志名称为 web-ui-service，这里手动设置为了 webui
 @Inject('logger', true, { name: 'webui' })
 class WebUIService extends Service {}
@@ -63,7 +65,10 @@ class WebUIService extends Service {}
 
 创建带有给定名称的日志实例。此方法返回的日志实例可以进一步调用上述方法。
 
-```ts
+```ts twoslash
+import { Context } from 'cordis'
+declare const ctx: Context
+// ---cut---
 const logger = ctx.logger('custom')
 logger.info('Hello, world!')
 ```

@@ -31,17 +31,24 @@
 
 定义 WebSocket 路由。其中 `handler` 类型如下：
 
-```ts
-type WsHandler = (
-    req: Request,
-    accept: () => Promise<WebSocket>,
-) => Awaitable<void>
+```ts twoslash
+import { Request } from '@cordisjs/plugin-server'
+// ---cut---
+type WsHandler<P = any> = (
+  req: Request & { params: P },
+  accept: () => Promise<WebSocket>,
+) => void | Promise<void>
 ```
 
 对于给定的 WebSocket 请求，所有匹配该请求的路由都会调用 `handler` 函数。如果任何一个 `handler` 内调用了 `accept`，则会创建 WebSocket 连接。如果没有任何 `accept` 被调用，请求将被拒绝。下面是一个简单的示例：
 
-```ts
-ctx.server.ws('/ws', async (req, accept) => {
+```ts twoslash
+import { Context } from 'cordis'
+import { Request } from '@cordisjs/plugin-server'
+declare const ctx: Context
+declare const validate: (req: Request) => boolean
+// ---cut---
+ctx.server.ws('/path', async (req, accept) => {
   if (!validate(req)) return
   const socket = await accept()
   socket.addEventListener('message', (data) => {

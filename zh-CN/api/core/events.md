@@ -80,7 +80,7 @@
 
 任意非内置事件触发时触发。`mode` 类型如下：
 
-```ts
+```ts twoslash
 type DispatchMode = 'emit' | 'bail' | 'parallel' | 'serial' | 'waterfall'
 ```
 
