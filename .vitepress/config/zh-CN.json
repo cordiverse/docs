@@ -1,10 +1,6 @@
 {
   "themeConfig": {
     "nav": [{
-      "text": "安装",
-      "link": "/manual/",
-      "activeMatch": "^/(manual)/"
-    }, {
       "text": "指南",
       "link": "/guide/",
       "activeMatch": "^/(guide)/"
@@ -71,6 +67,24 @@
         }, {
           "text": "从框架到元框架",
           "link": "/guide/philosophy/framework.md"
+        }]
+      }, {
+        "text": "起步",
+        "items": [{
+          "text": "环境搭建",
+          "link": "/guide/starter/setup.md"
+        }, {
+          "text": "启动脚本",
+          "link": "/guide/starter/scripts.md"
+        }, {
+          "text": "配置文件",
+          "link": "/guide/starter/config.md"
+        }, {
+          "text": "工作区开发",
+          "link": "/guide/starter/workspace.md"
+        }, {
+          "text": "发布插件",
+          "link": "/guide/starter/publish.md"
         }]
       }, {
         "text": "基础",

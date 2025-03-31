@@ -1,36 +1,43 @@
 # 认识插件
 
-插件化是 Cordis 的核心特性。借助插件系统，Cordis 得以将各种功能解耦出来，并以模块的形式分发。在「开发上手」中我们已经体验了基础的插件开发范例。本章将介绍更多的模块化编写方式，并介绍一些场景下的最佳实践。
+插件化是 Cordis 的核心特性。我们对 Cordis 的介绍也从插件开始。
 
 ## 插件的基本形式
 
 一个插件需要是以下三种基本形式之一：
 
-1. 一个接受两个参数的函数，第一个参数是所在的上下文，第二个参数是传入的配置项
-2. 一个接受两个参数的类，第一个参数是所在的上下文，第二个参数是传入的配置项
-3. 一个对象，其中的 `apply` 方法是第一种形式中所说的函数
+1. 一个接受两个参数的函数，第一个参数是所在的上下文，第二个参数是传入的配置；
+2. 一个接受两个参数的类，第一个参数是所在的上下文，第二个参数是传入的配置；
+3. 一个对象，其中的 `apply` 方法是第一种形式中所说的函数。
 
 而一个插件在被加载时，则相当于进行了上述函数的调用。因此，下面的四种写法是基本等价的：
 
-```ts
-declare const callback: Middleware
-/// ---cut---
-ctx.middleware(callback)
+```ts twoslash
+import { Context } from 'cordis'
+declare module 'cordis' {
+  interface Events {
+    'custom-event'(): void
+  }
+}
+declare const ctx: Context
+declare const callback: () => void
+// ---cut---
+ctx.logger.success('Hello World')
 
-ctx.plugin(ctx => ctx.middleware(callback))
+ctx.plugin(ctx => ctx.logger.success('Hello World'))
 
 ctx.plugin({
-  apply: ctx => ctx.middleware(callback),
+  apply: ctx => ctx.logger.success('Hello World'),
 })
 
 ctx.plugin(class {
-  constructor(ctx) {
-    ctx.middleware(callback)
+  constructor(ctx: Context) {
+    ctx.logger.success('Hello World')
   }
 })
 ```
 
-看起来插件似乎只是将函数调用换了一种写法，但这种写法能够帮助我们将多个逻辑组合在一起并模块化，同时可以在插件内部对所需的选项进行初始化，这些都能极大地提高了代码的可维护性。
+<!-- 看起来插件似乎只是将函数调用换了一种写法，但这种写法能够帮助我们将多个逻辑组合在一起并模块化，同时可以在插件内部对所需的选项进行初始化，这些都能极大地提高了代码的可维护性。 -->
 
 ## 模块化的插件
 
@@ -38,19 +45,23 @@ ctx.plugin(class {
 
 对于对象形式的插件，你还可以额外提供一个 `name` 属性作为插件的名称。对于函数和类形式的插件来说，插件名称便是函数名或类名。具名插件有助于更好地描述插件的功能，并被用于插件关系可视化中，实际上不会影响任何运行时的行为。
 
-```ts title=foo.ts
+```ts twoslash title=foo.ts
 // 整体导出对象形式的插件
+import { Context } from 'cordis'
+
 export interface Config {}
 
 export const name = 'Foo'
 
-export function apply(ctx: Context, config: Config) {}
+export function apply(ctx: Context, config?: Config) {}
 ```
 
-```ts title=bar.ts
+```ts twoslash title=bar.ts
 // 默认导出类形式的插件
+import { Context } from 'cordis'
+
 class Bar {
-  constructor(ctx: Context, config: Bar.Config) {}
+  constructor(ctx: Context, config?: Bar.Config) {}
 }
 
 namespace Bar {
@@ -64,10 +75,28 @@ export default Bar
 
 Cordis 的插件也是可以嵌套的。你可以将你编写的插件解耦成多个独立的子模块，再将调用这些子模块的一个新插件作为入口模块，就像这样：
 
-```ts title=index.ts
+```ts title=index.ts twoslash
+// @filename: foo.ts
+import { Context } from 'cordis'
+export declare interface Config {}
+export declare function apply(ctx: Context, config?: Config): void
+
+// @filename: bar.ts
+import { Context } from 'cordis'
+declare class Bar {
+  constructor(ctx: Context, config?: Bar.Config)
+}
+declare namespace Bar {
+  export interface Config {}
+}
+export default Bar
+
+// @filename: index.ts
+// ---cut---
 // 入口文件，从上述模块分别加载插件
-import Foo from './foo'
-import * as Bar from './bar'
+import { Context } from 'cordis'
+import * as Foo from './foo'
+import Bar from './bar'
 
 export function apply(ctx: Context) {
   ctx.plugin(Foo)
