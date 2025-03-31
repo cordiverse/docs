@@ -1,4 +1,6 @@
 import { defineConfig } from '@cordisjs/vitepress'
+import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
+import { createFileSystemTypesCache } from '@shikijs/vitepress-twoslash/cache-fs'
 import zhCN from './zh-CN.json'
 
 export default defineConfig({
@@ -10,6 +12,12 @@ export default defineConfig({
 
   markdown: {
     math: true,
+    codeTransformers: [
+      transformerTwoslash({
+        typesCache: createFileSystemTypesCache(),
+      }),
+    ],
+    languages: ['js', 'jsx', 'ts', 'tsx'],
   },
 
   themeConfig: {

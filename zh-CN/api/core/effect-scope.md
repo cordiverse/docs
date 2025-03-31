@@ -9,11 +9,11 @@
 | 名称 | 值 | 描述 |
 | ---- | -- | ---- |
 | PENDING | 0 | 等待依赖 |
-| LOADING | 1 | 正在加载 |
-| ACTIVE | 2 | 加载完成 |
-| FAILED | 3 | 加载或卸载失败 |
+| LOADING | 1 | 正在启用 |
+| ACTIVE | 2 | 启用完成 |
+| FAILED | 3 | 启用或停用失败 |
 | DISPOSED | 4 | 已被移除 |
-| UNLOADING | 5 | 正在卸载 |
+| UNLOADING | 5 | 正在停用 |
 
 各个状态之间的转换关系如下图所示：
 
@@ -41,12 +41,12 @@
 
 - 对于正常运行的插件，其状态可能会在 `PENDING` 和 `ACTIVE` 之间往返。
   - `PENDING` 是所有插件的初始状态，表示插件无法访问到所需的全部依赖。
-  - `ACTIVE` 表示插件已经顺利加载完成。
+  - `ACTIVE` 表示插件已经顺利启用完成。
   - 作用域会持续监听所有依赖的变动。一旦所有的依赖都可用 (或者插件没有依赖)，插件会经由 `LOADING` 进入 `ACTIVE` 状态。对于已经处于 `ACTIVE` 状态的插件，如果某些依赖变得不可用，插件会经由 `UNLOADING` 再次进入 `PENDING` 状态。
 
-- 插件的 `LOADING` 和 `UNLOADING` 状态存在惰性。
-  - 如果某个插件处于 `LOADING` 状态，此时某些依赖变得不可用，则该插件会在加载到下一个 [检查点](#TODO) 后再进入 `UNLOADING` 状态；如果在此期间依赖再次可用 (并且跟之前相同)，则插件将会在加载完成后正常进入 `ACTIVE` 状态。
-  - 反之，如果某个插件处于 `UNLOADING` 状态，此时所有依赖变得可用，则该插件也会等待整个 `UNLOADING` 过程完成后再进入 `LOADING` 状态；如果在此期间依赖再次不可用，则插件将会在卸载完成后正常进入 `PENDING` 状态。
+- 插件的 `LOADING` 和 `UNLOADING` 状态具有惰性。
+  - 如果某个插件处于 `LOADING` 状态，此时某些依赖变得不可用，则该插件会在启用到下一个 [检查点](#TODO) 后再进入 `UNLOADING` 状态；如果在此期间依赖再次可用 (并且跟之前相同)，则插件将会在启用完成后正常进入 `ACTIVE` 状态。
+  - 反之，如果某个插件处于 `UNLOADING` 状态，此时所有依赖变得可用，则该插件也会等待整个 `UNLOADING` 过程完成后再进入 `LOADING` 状态；如果在此期间依赖再次不可用，则插件将会在停用完成后正常进入 `PENDING` 状态。
   - 我们因此将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被执行或丢弃。
 
 - 当 `LOADING` 或 `UNLOADING` 执行过程中发生错误，插件会回收所有残存的副作用，随后进入 `FAILED` 状态。插件无法从此状态恢复到上述正常流程中。
@@ -66,9 +66,9 @@
 
 插件配置。
 
-### scope.status
+### scope.state
 
-- **类型:** [`ScopeStatus`](#state-machine)
+- **类型:** [`ScopeState`](#state-machine)
 
 插件运行状态。
 
@@ -84,7 +84,7 @@
 
 `callback` 的返回值类型如下：
 
-```ts
+```ts twoslash
 type Disposable = () => void | Promise<void>
 type Effect =
   | Disposable
@@ -95,7 +95,10 @@ type Effect =
 
 当 `callback` 同步或异步地返回函数时，该函数会被视为副作用回收。当 `callback` 返回同步或异步的迭代器时，迭代器中的每一个 `yield` 都应该返回一个函数，视为这一阶段的副作用回收。存在多个副作用回收函数时，返回的函数将会倒序且异步地执行每一个副作用回收函数。
 
-```ts
+```ts twoslash
+import { EffectScope } from 'cordis'
+declare const scope: EffectScope
+// ---cut---
 const dispose = scope.effect(function* () {
   yield () => console.log('副作用 1')
   yield async () => console.log('副作用 2')
@@ -108,20 +111,33 @@ await dispose() // 依次输出：副作用 2, 副作用 1
 
 如果 `callback` 异步地返回函数 (注意不是返回异步的函数) 或返回异步迭代器，则此方法返回时 `callback` 可能尚未被执行完毕，并且其中的错误也不会被抛出。你可以通过 `await` 这个返回值来等待 `callback` 的异步执行，它会返回一个新的 `Disposable` 函数。
 
-```ts
+```ts twoslash
+import { EffectScope } from 'cordis'
+declare const scope: EffectScope
+declare const callback: () => Promise<() => void>
+// ---cut---
 const dispose = scope.effect(callback)
 await dispose() // 等待异步 callback 执行完成，然后回收副作用
 ```
 
-```ts
+```ts twoslash
+import { EffectScope } from 'cordis'
+declare const scope: EffectScope
+declare const callback: () => Promise<() => void>
+// ---cut---
 const dispose = await scope.effect(callback)
-                // ^ 等待异步 callback 执行完成
+//              ^^^^^
+                // 等待异步 callback 执行完成
 await dispose() // 回收副作用
 ```
 
 特别地，如果 `callback` 返回异步迭代器，则调用返回的副作用回收函数时，该迭代器可能尚未迭代完毕。此时迭代器将会等待执行到下一个 `yield` 处，随后回收到此为止的副作用。
 
-```ts
+```ts twoslash
+import { EffectScope } from 'cordis'
+declare const scope: EffectScope
+declare function sleep(ms: number): Promise<void>
+// ---cut---
 const dispose = scope.effect(async function* () {
   await sleep(1000)
   yield () => console.log('副作用 1')
@@ -141,24 +157,24 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 
 更新插件配置。
 
-插件可能会因此被卸载并重新加载，取决于 [`internal/update`](./events.md#internal-update) 事件的处理。
+插件可能会因此被停用并重新启用，取决于 [`internal/update`](./events.md#internal-update) 事件的处理。
 
 ### scope.restart() <badge type="warning">实验性</badge>
 
-卸载并重新加载插件。
+停用并重新启用插件。
 
 ### scope.dispose()
 
 - **返回值:** `Promise<void>`
 
-卸载并移除插件。
+停用并移除插件。
 
-特别地，如果在根作用域上调用此方法，则会回收根作用域上的所有副作用 (相当于回到 `new Context()` 的状态)，但并不会将自身 [`status`](#scope-status) 设置为 `DISPOSED`。
+如果在根作用域上调用此方法，则会回收根作用域上的所有副作用 (相当于回到 `new Context()` 的状态)，但并不会将自身 [`state`](#scope-state) 设置为 `DISPOSED`。
 
 ### scope.then(onFulfilled, onRejected)
 
-- **onFulfilled:** `() => void` 兑现时的回调函数
-- **onRejected:** `(reason: any) => void` 拒绝时的回调函数
+- **onFulfilled:** `() => void` 成功时的回调函数
+- **onRejected:** `(reason: any) => void` 失败时的回调函数
 - **返回值:** `Promise<void>`
 
 等待当前插件进入非惰性状态 (即 `LOADING` 或 `UNLOADING` 以外的状态)。
@@ -166,7 +182,7 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 如果该状态是 `FAILED`，返回的 Promise 会被拒绝。
 
 ::: tip
-一种常见的用法是等待某个插件的加载完成 (如果失败则抛出错误)：
+一种常见的用法是等待某个插件启用完成 (如果失败则抛出错误)：
 
 ```ts
 // 这里的 await 会自动调用 .then() 方法

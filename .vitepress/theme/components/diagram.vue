@@ -1,13 +1,13 @@
 <template>
   <p class="diagram">
-    <div class="diagram-wrapper" :style="diagram.bounds.value.outerStyle">
+    <span class="diagram-wrapper" :style="diagram.bounds.value.outerStyle">
       <svg
         :viewBox="diagram.bounds.value.viewBox"
         :style="diagram.bounds.value.innerStyle"
       >
         <slot />
       </svg>
-    </div>
+    </span>
   </p>
 </template>
 
@@ -39,6 +39,7 @@ provide(Diagram.key, diagram)
 
 .diagram-wrapper {
   width: 100%;
+  display: block;
 }
 
 svg {
