@@ -14,7 +14,7 @@
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置
-- 返回值: `Promise<any>`
+- **返回值:** `Promise<any>`
 
 发送 GET / DELETE / HEAD 请求。
 
@@ -28,7 +28,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置
-- 返回值: `Promise<any>`
+- **返回值:** `Promise<any>`
 
 发送 POST / PUT / PATCH 请求。返回值的类型取决于 `init.decoder`。
 
@@ -36,7 +36,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **url:** `string | URL` 请求地址
 - **init:** `RequestInit` 请求配置
-- 返回值: `WebSocket`
+- **返回值:** `WebSocket`
 
 创建 WebSocket 连接。
 
@@ -44,7 +44,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **type:** `string` 编码类型
 - **decoder:** `(raw: Response) => any` 解码器
-- 返回值: `() => void` 回收副作用
+- **返回值:** `() => void` 回收副作用
 
 添加解码器。
 
@@ -52,7 +52,7 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 - **protocols:** `string[]` 协议列表
 - **factory:** `(url: URL) => Dispatcher` 代理工厂
-- 返回值: `() => void` 回收副作用
+- **返回值:** `() => void` 回收副作用
 
 添加代理协议。
 
@@ -64,9 +64,9 @@ HEAD 请求固定返回 [`Headers`](https://developer.mozilla.org/zh-CN/docs/Web
 
 ### 'http/fetch'(url, init, config, next)
 
-- 触发方式: `waterfall`
+- **触发模式:** `waterfall`
 - **url:** `URL` 请求地址
 - **init:** `RequestInit` 请求配置
 - **config:** `RequestInit` 请求配置
 - **next:** `() => Promise<Response>` 下一个中间件
-- 返回值: `Promise<Response>`
+- **返回值:** `Promise<Response>`

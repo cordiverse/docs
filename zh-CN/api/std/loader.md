@@ -25,14 +25,14 @@ interface EntryOptions {
 ### ctx.loader.locate(ctx?)
 
 - **ctx:** `Context` 上下文，默认值为当前上下文
-- 返回值: `string`
+- **返回值:** `string | undefined`
 
 获取一个上下文所属的 Entry ID。
 
 ### ctx.loader.resolve(id)
 
 - **id:** `string` 配置单元 ID
-- 返回值: [`Entry`](#entry)
+- **返回值:** [`Entry`](#entry)
 
 获取配置单元。
 
@@ -41,7 +41,7 @@ interface EntryOptions {
 - **options:** `Omit<EntryOptions, 'id'>` 配置单元
 - **parent:** `string | null` 父级配置单元 ID
 - **position:** `number` 插入位置，默认值为 `Infinity`
-- 返回值: `Promise<string>`
+- **返回值:** `Promise<string>`
 
 创建配置单元。
 
@@ -65,7 +65,7 @@ interface EntryOptions {
 ### ctx.loader.import(name)
 
 - **name:** `string` 模块名称
-- 返回值: `Promise<any>`
+- **返回值:** `Promise<any>`
 
 从配置文件加载模块。
 

@@ -1,6 +1,6 @@
 # 插件 (Registry)
 
-`ctx.registry` 是内置服务，包含与插件系统相关的 API。
+`ctx.registry` 是内置服务，提供了与插件系统相关的 API。
 
 ## 实例方法
 

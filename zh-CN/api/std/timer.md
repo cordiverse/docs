@@ -10,14 +10,14 @@
 
 - **callback:** `Function` 回调函数
 - **delay:** `number` 延迟时间 (毫秒)
-- 返回值: `() => void` 回收副作用
+- **返回值:** `() => void` 回收副作用
 
 在指定的延迟时间后执行回调函数。返回的函数可以用于取消此计时器。
 
 ### ctx.timeout(delay)
 
 - **delay:** `number` 延迟时间 (毫秒)
-- 返回值: `Promise<void>`
+- **返回值:** `Promise<void>`
 
 等待指定的延迟时间。如果在此期间插件被停用，将会抛出一个错误。
 
@@ -26,7 +26,7 @@
 - **callback:** `Function` 回调函数
 - **delay:** `number` 延迟时间 (毫秒)
 - **offset:** `number` 首次执行的延迟时间 (毫秒)，默认为 `delay`
-- 返回值: `() => void` 回收副作用
+- **返回值:** `() => void` 回收副作用
 
 在指定的延迟时间后执行回调函数，然后每隔指定的延迟时间重复执行。返回的函数可以用于取消此计时器。
 
@@ -34,7 +34,7 @@
 
 - **delay:** `number` 延迟时间 (毫秒)
 - **offset:** `number` 首次执行的延迟时间 (毫秒)，默认为 `delay`
-- 返回值: `AsyncIterator<void>`
+- **返回值:** `AsyncIterator<void>`
 
 每隔指定的延迟时间产生一个值。如果在此期间插件被停用，将会抛出一个错误。
 
@@ -43,7 +43,7 @@
 - **callback:** `F extends (...args: any[]) => void` 回调函数
 - **delay:** `number` 延迟时间 (毫秒)
 - **noTrailing:** `boolean` 是否禁用尾随调用，默认为 `false`
-- 返回值: `F & { dispose: () => void }`
+- **返回值:** `F & { dispose: () => void }`
 
 返回一个函数，该函数在指定的周期内最多执行一次。
 
@@ -57,7 +57,7 @@
 
 - **callback:** `F extends (...args: any[]) => void` 回调函数
 - **delay:** `number` 延迟时间 (毫秒)
-- 返回值: `F & { dispose: () => void }`
+- **返回值:** `F & { dispose: () => void }`
 
 返回一个函数，该函数会忽略小于指定间隔的所有高频调用。
 

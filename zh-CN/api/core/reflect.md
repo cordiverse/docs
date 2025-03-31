@@ -1,6 +1,6 @@
 # 反射 (Reflect)
 
-`ctx.reflect` 是内置服务，包含与上下文反射相关的 API。
+`ctx.reflect` 是内置服务，提供了与上下文反射相关的 API。
 
 ## 访问规则
 
@@ -13,7 +13,7 @@
     - `prop` 是被保留的特殊属性，如 `prototype`, `then`；
     - `prop` 是通过 [`ctx.extend()`](./context.md#ctx-extend) 定义的属性，如 `scope`；
     - `prop` 以 `$` 或 `_` 开头；<badge type="warning">实验性</badge>
-  - 如果 `ctx` 是根上下文，带追踪地返回 `ctx` 上的对应属性；<badge type="warning">实验性</badge>
+  - 如果 `ctx` 处于根作用域内，带追踪地返回 `ctx` 上的对应属性；<badge type="warning">实验性</badge>
   - 如果 `prop` 是访问器：<badge type="warning">实验性</badge>
     - 检查提供此访问器的服务是否可读；
     - 执行访问器的 `get` 方法并返回；

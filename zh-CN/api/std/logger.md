@@ -24,8 +24,8 @@ Logger 服务提供了 5 种日志类型：
 
 ### config.name
 
-- 类型: `string`
-- 默认值: `hyphenate(ctx.name)`
+- **类型:** `string`
+- **默认值:** `hyphenate(ctx.name)`
 
 默认情况下的日志名称。如果未指定，则使用插件的名称。
 
@@ -41,8 +41,8 @@ class WebUIService extends Service {}
 
 ### config.level
 
-- 类型: `number`
-- 默认值: `2` (`INFO`)
+- **类型:** `number`
+- **默认值:** `2` (`INFO`)
 
 默认显示的日志等级。例如，设置为 3 将会显示 `DEBUG` 级别的日志。
 
@@ -59,7 +59,7 @@ class WebUIService extends Service {}
 ### ctx.logger(name?)
 
 - **name:** `string` 日志名称，默认为 [`config.name`](#config-name)
-- 返回值: `Logger`
+- **返回值:** `Logger`
 
 创建带有给定名称的日志实例。此方法返回的日志实例可以进一步调用上述方法。
 

@@ -1,6 +1,6 @@
 # 事件 (Events)
 
-`ctx.events` 是内置服务，包含与事件系统相关的 API。
+`ctx.events` 是内置服务，提供了与事件系统相关的 API。
 
 ## 实例方法
 
@@ -52,7 +52,7 @@
 
 ### 'internal/plugin'(scope)
 
-- **触发方式:** `emit`
+- **触发模式:** `emit`
 - **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
 
 插件被加载或卸载时触发。
@@ -61,7 +61,7 @@
 ### 'internal/warn'(format, ...params)
 ### 'internal/info'(format, ...params)
 
-- **触发方式:** `emit`
+- **触发模式:** `emit`
 - **this:** [`Context`](./context.md) 上下文实例
 - **format:** `string` 格式化字符串
 - **params:** `any[]` 格式化参数
@@ -72,8 +72,8 @@
 
 ### 'internal/dispatch'(mode, event, args, thisArg?)
 
-- **触发方式:** `emit`
-- **mode:** `DispatchMode` 触发方式
+- **触发模式:** `emit`
+- **mode:** `DispatchMode` 触发模式
 - **event:** `string` 事件名称
 - **args:** `any[]` 事件参数
 - **thisArg:** `any` 事件的 `this` 参数
@@ -86,7 +86,7 @@ type DispatchMode = 'emit' | 'bail' | 'parallel' | 'serial' | 'waterfall'
 
 ### 'internal/update'(scope, config) <badge type="warning">实验性</badge>
 
-- **触发方式:** `bail`
+- **触发模式:** `bail`
 - **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
 - **config:** `any` 新的插件配置
 - **返回值:** `boolean`

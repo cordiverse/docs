@@ -19,7 +19,7 @@
 
 - **method:** `string` 请求方法，如 `get`, `post` 等
 - **middleware:** `Middleware` 中间件
-- 返回值: [`Route`](#route)
+- **返回值:** [`Route`](#route)
 
 定义 HTTP 路由。
 
@@ -27,7 +27,7 @@
 
 - **path:** `string` 路由
 - **handler:** `WsHandler` 回调函数
-- 返回值: [`Route`](#route)
+- **返回值:** [`Route`](#route)
 
 定义 WebSocket 路由。其中 `handler` 类型如下：
 
@@ -105,37 +105,37 @@ $ node -p http.METHODS
 
 ### req.arrayBuffer()
 
-- 返回值: `Promise<ArrayBuffer>`
+- **返回值:** `Promise<ArrayBuffer>`
 
 解析请求体为 [`ArrayBuffer`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)。
 
 ### req.blob()
 
-- 返回值: `Promise<Blob>`
+- **返回值:** `Promise<Blob>`
 
 解析请求体为 [`Blob`](https://developer.mozilla.org/zh-CN/docs/Web/API/Blob)。
 
 ### req.bytes()
 
-- 返回值: `Promise<Uint8Array>`
+- **返回值:** `Promise<Uint8Array>`
 
 解析请求体为 [`Uint8Array`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)。
 
 ### req.formData()
 
-- 返回值: `Promise<FormData>`
+- **返回值:** `Promise<FormData>`
 
 解析请求体为 [`FormData`](https://developer.mozilla.org/zh-CN/docs/Web/API/FormData)。
 
 ### req.json()
 
-- 返回值: `Promise<any>`
+- **返回值:** `Promise<any>`
 
 解析请求体为 JSON。
 
 ### req.text()
 
-- 返回值: `Promise<string>`
+- **返回值:** `Promise<string>`
 
 解析请求体为文本。
 
@@ -209,7 +209,7 @@ res.body = JSON.stringify({
 ### route.check(req)
 
 - **req:** [`Request`](#request) 请求对象
-- 返回值: `Record<string, string> | RegExpExecArray`
+- **返回值:** `Record<string, string> | RegExpExecArray`
 
 检查请求是否匹配当前路由。
 

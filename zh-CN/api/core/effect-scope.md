@@ -1,8 +1,8 @@
 # 作用域 (EffectScope)
 
-`EffectScope` 包含与插件作用域相关的 API。你可以通过 `ctx.scope` 获取当前上下文的作用域，也可以通过 `ctx.plugin()` 创建新的作用域。
+`EffectScope` 提供了与插件作用域相关的 API。你可以通过 [`ctx.scope`](./context.md#ctx-scope) 获取当前上下文的作用域，也可以通过 [`ctx.plugin()`](./registry.md#ctx-plugin) 创建新的作用域。
 
-## 运行状态 {#status}
+## 状态机 {#state-machine}
 
 插件运行状态有以下可能值：
 
@@ -68,7 +68,7 @@
 
 ### scope.status
 
-- **类型:** [`ScopeStatus`](#status)
+- **类型:** [`ScopeStatus`](#state-machine)
 
 插件运行状态。
 
@@ -153,13 +153,15 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 
 卸载并移除插件。
 
+特别地，如果在根作用域上调用此方法，则会回收根作用域上的所有副作用 (相当于回到 `new Context()` 的状态)，但并不会将自身 [`status`](#scope-status) 设置为 `DISPOSED`。
+
 ### scope.then(onFulfilled, onRejected)
 
 - **onFulfilled:** `() => void` 兑现时的回调函数
 - **onRejected:** `(reason: any) => void` 拒绝时的回调函数
 - **返回值:** `Promise<void>`
 
-等待当前插件进入 `LOADING` 或 `UNLOADING` 以外的状态 (即非惰性状态)。
+等待当前插件进入非惰性状态 (即 `LOADING` 或 `UNLOADING` 以外的状态)。
 
 如果该状态是 `FAILED`，返回的 Promise 会被拒绝。
 
