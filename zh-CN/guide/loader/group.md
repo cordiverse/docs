@@ -37,5 +37,5 @@
 
 插件包可用场景包括：
 
-- 为 koishi-plugin-dialogue 同时安装 author，context 等子插件，方便一次性下载
-- koishi-plugin-config-database 可以实现基于数据库的配置管理
+- 为 cordis-plugin-dialogue 同时安装 author，context 等子插件，方便一次性下载
+- cordis-plugin-config-database 可以实现基于数据库的配置管理

@@ -18,7 +18,7 @@ Cordis 也提供了一些生命周期事件。这些事件会在某些 Cordis �
 之前我们已经了解了插件的启用，而 Cordis 同样支持在运行时停用一个插件。`ctx.plugin()` 返回一个 `Fork` 对象。调用 `fork.dispose()` 可以停用一个插件。
 
 ```ts
-import { Context } from 'koishi'
+import { Context } from 'cordis'
 
 function callback(ctx: Context) {
   // 编写你的插件逻辑
@@ -50,7 +50,7 @@ Cordis 的插件系统支持热重载，即任何一个插件可能在运行时�
 
 ```ts
 // 一个示例的服务器插件
-import { Context } from 'koishi'
+import { Context } from 'cordis'
 import { createServer } from 'http'
 
 export function apply(ctx: Context, config) {

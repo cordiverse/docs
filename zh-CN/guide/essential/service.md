@@ -146,7 +146,7 @@ export function apply(ctx: Context) {
 `ctx.isolate()` 方法接受一个字符串数组，表示要隔离的服务列表，并返回一个新的上下文。新上下文中的上述服务将与外层上下文隔离，但仍然会与新上下文所派生出的子上下文共享。下面是一个简单的例子：
 
 ```ts
-declare module 'koishi' {
+declare module 'cordis' {
   interface Context {
     foo: Foo
     bar: Foo
@@ -194,7 +194,7 @@ plugins:
 在上面的例子中，我们定义了两个插件组 1 和 2，前者配置了隔离的 database 环境。因此，github 插件内所访问到的 database 服务将是 `database-mysql` 所提供的，而其他地方 (包括 admin 和 dialogue 插件等) 所访问到的 database 服务则都是 `database-mongo` 所提供的。
 
 ::: tip
-如果你修改上面的例子，为插件组 2 也设置隔离的 database 环境，那么 koishi 本体也将无法访问到任何 database 服务，这可能并不是你所期望的。
+如果你修改上面的例子，为插件组 2 也设置隔离的 database 环境，那么 cordis 本体也将无法访问到任何 database 服务，这可能并不是你所期望的。
 ::: -->
 
 ## 自定义服务
@@ -202,7 +202,7 @@ plugins:
 如果你希望自己插件提供一些接口供其他插件使用，那么最好的办法便是提供自定义服务，就像这样：
 
 ```ts
-import Console from '@koishijs/plugin-console'
+import Console from '@cordisjs/plugin-console'
 // ---cut---
 // 这个表达式定义了一个名为 console 的服务
 Context.service('console')
@@ -217,7 +217,7 @@ app.private().console instanceof Console // true
 对于 TypeScript 用户，你还需要进行声明合并，以便能够在上下文对象中获得类型提示：
 
 ```ts no-extra-header
-declare module 'koishi' {
+declare module 'cordis' {
   interface Context {
     console: Console
   }
@@ -257,7 +257,7 @@ Service 抽象类的构造函数支持三个参数：
 此外，当注册了服务的插件被卸载时，其注册的服务也会被移除，其他插件不再可以访问到这项服务：
 
 ```ts
-import Console from '@koishijs/plugin-console'
+import Console from '@cordisjs/plugin-console'
 // ---cut---
 app.console                 // falsy
 app.plugin(Console)         // 加载插件
@@ -300,7 +300,7 @@ class Console extends Service {
 
 ```json title=package.json
 {
-  "koishi": {
+  "cordis": {
     "service": {
       "required": ["database"],
       "optional": ["assets", "console"],
@@ -329,7 +329,7 @@ class Console extends Service {
 ```ts
 // import {} 的意思是，我们只需要类型声明，而不需要导入任何内容
 // 在编译后，这个语句会被移除，不会引入任何副作用
-import {} from 'koishi-plugin-puppeteer'
+import {} from 'cordis-plugin-puppeteer'
 
 // 通过 inject 属性声明依赖，并通过 ctx 来访问服务
 export const inject = ['puppeteer']
@@ -346,17 +346,17 @@ export function apply(ctx: Context) {
     "required": ["puppeteer"]
   },
   "devDependencies": {
-    "koishi-plugin-puppeteer": "^2.0.0"
+    "cordis-plugin-puppeteer": "^2.0.0"
   }
 }
 ```
 
 #### 情况二：插件导入了类型声明以外的内容
 
-一个典型的例子是 console 服务。一些控制台扩展需要从 `@koishijs/plugin-console` 中导入 `DataService` 基类。此时你的代码应该是这样的：
+一个典型的例子是 console 服务。一些控制台扩展需要从 `@cordisjs/plugin-console` 中导入 `DataService` 基类。此时你的代码应该是这样的：
 
 ```ts
-import { DataService } from '@koishijs/plugin-console'
+import { DataService } from '@cordisjs/plugin-console'
 
 export class ExamplePlugin extends DataService {
   // ...
@@ -371,10 +371,10 @@ export class ExamplePlugin extends DataService {
     "required": ["console"]
   },
   "peerDependencies": {
-    "@koishijs/plugin-console": "^5.13.0"
+    "@cordisjs/plugin-console": "^5.13.0"
   },
   "devDependencies": {
-    "@koishijs/plugin-console": "^5.13.0"
+    "@cordisjs/plugin-console": "^5.13.0"
   }
 }
 ```
