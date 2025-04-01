@@ -135,3 +135,20 @@ export function apply(ctx: Context) {
 ```yaml title=cordis.yml
 - name: cordis-plugin-example
 ```
+
+## 进阶：实现一个 `sleep`
+
+```ts twoslash
+import { Context } from 'cordis'
+import type {} from '@cordisjs/plugin-timer'
+
+// ---cut---
+function sleep(ctx: Context, delay: number) {
+  const { promise, resolve, reject } = Promise.withResolvers<void>()
+  const dispose = ctx.effect(function* () {
+    yield ctx.setTimeout(resolve, delay)
+    yield () => reject(new Error('effect is disposed'))
+  }, 'sleep()')
+  return promise.finally(dispose)
+}
+```

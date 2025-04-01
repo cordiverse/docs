@@ -5,7 +5,7 @@
 核心 API 可以直接通过 `cordis` 引入。
 
 - [上下文 (Context)](./core/context.md)
-- [作用域 (EffectScope)](./core/effect-scope.md)
+- [作用域 (Fiber)](./core/fiber.md)
 - [事件 (Events)](./core/events.md)
 - [反射 (Reflect)](./core/reflect.md)
 - [插件 (Registry)](./core/registry.md)

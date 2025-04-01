@@ -11,13 +11,13 @@
   - 如果 `prop` 满足以下情况，带追踪地返回 `ctx` 上的对应属性：
     - `prop` 是内置服务，如 `events`, `reflect`, `registry`；
     - `prop` 是被保留的特殊属性，如 `prototype`, `then`；
-    - `prop` 是通过 [`ctx.extend()`](./context.md#ctx-extend) 定义的属性，如 `scope`；
+    - `prop` 是通过 [`ctx.extend()`](./context.md#ctx-extend) 定义的属性，如 `fiber`；
     - `prop` 以 `$` 或 `_` 开头；<badge type="warning">实验性</badge>
   - 如果 `ctx` 处于根作用域内，带追踪地返回 `ctx` 上的对应属性；<badge type="warning">实验性</badge>
   - 如果 `prop` 是访问器：<badge type="warning">实验性</badge>
     - 检查提供此访问器的服务是否可读；
     - 执行访问器的 `get` 方法并返回；
-  - 如果 `prop` 是服务，从当前 `ctx.scope` 起依次向上级检查所有的作用域：
+  - 如果 `prop` 是服务，从当前 `ctx.fiber` 起依次向上级检查所有的作用域：
     - 如果某级作用域可选地 `inject` 了此服务，带追踪地返回此服务；
     - 如果某级作用域必须地 `inject` 了此服务：
       - 如果此作用域处于活跃状态，带追踪地返回此作用域缓存的服务；
@@ -33,7 +33,7 @@
   - 如果 `prop` 是访问器：<badge type="warning">实验性</badge>
     - 检查提供此访问器的服务是否可读；
     - 执行访问器的 `set` 方法并返回；
-  - 如果 `prop` 是服务，从当前 `ctx.scope` 起依次向上级检查所有的作用域：
+  - 如果 `prop` 是服务，从当前 `ctx.fiber` 起依次向上级检查所有的作用域：
     - 如果某级作用域 `provide` 了此服务，设置此服务；
     - 如果某级作用域的上下文和当前上下文就服务 `prop` 处于不同的隔离域中：
       - 停止向上检查，拒绝访问，抛出错误；

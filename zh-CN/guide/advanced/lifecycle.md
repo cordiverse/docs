@@ -49,4 +49,4 @@
   - 我们因此将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被执行或丢弃。
 
 - 当 `LOADING` 或 `UNLOADING` 执行过程中发生错误，插件会回收所有残存的副作用，随后进入 `FAILED` 状态。插件无法从此状态恢复到上述正常流程中。
-- 当插件被 [移除](../../api/core/effect-scope.md#scope-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。
+- 当插件被 [移除](../../api/core/fiber.md#fiber-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。

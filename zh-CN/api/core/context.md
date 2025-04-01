@@ -6,10 +6,11 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 
 - [`ctx.bail`](./events.md#ctx-bail)
 - [`ctx.debounce`](../std/timer.md#ctx-debounce)
-- [`ctx.effect`](./effect-scope.md#scope-effect)
+- [`ctx.effect`](./fiber.md#fiber-effect)
 - [`ctx.emit`](./events.md#ctx-emit)
 - [`ctx.events`](./events.md)
 - [`ctx.extend`](#ctx-extend)
+- [`ctx.fiber`](#ctx-fiber)
 - [`ctx.get`](./reflect.md#ctx-get)
 - [`ctx.http`](../std/http.md)
 - [`ctx.interval`](../std/timer.md#ctx-interval)
@@ -25,7 +26,6 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 - [`ctx.provide`](./reflect.md#ctx-provide)
 - [`ctx.reflect`](./reflect.md)
 - [`ctx.registry`](./registry.md)
-- [`ctx.scope`](#ctx-scope)
 - [`ctx.serial`](./events.md#ctx-serial)
 - [`ctx.server`](../std/server.md)
 - [`ctx.set`](./reflect.md#ctx-set)
@@ -36,9 +36,9 @@ Cordis 基于组合式 API 设计，绝大部分上下文属性和方法都挂�
 
 ## 实例属性
 
-### ctx.scope
+### ctx.fiber
 
-- **类型:** [`EffectScope`](./effect-scope.md)
+- **类型:** [`Fiber`](./fiber.md)
 
 当前上下文的作用域。
 

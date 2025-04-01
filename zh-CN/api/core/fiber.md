@@ -1,6 +1,6 @@
-# 作用域 (EffectScope)
+# 作用域 (Fiber)
 
-`EffectScope` 提供了与插件作用域相关的 API。你可以通过 [`ctx.scope`](./context.md#ctx-scope) 获取当前上下文的作用域，也可以通过 [`ctx.plugin()`](./registry.md#ctx-plugin) 创建新的作用域。
+`Fiber` 提供了与插件作用域相关的 API。你可以通过 [`ctx.fiber`](./context.md#ctx-fiber) 获取当前上下文的作用域，也可以通过 [`ctx.plugin()`](./registry.md#ctx-plugin) 创建新的作用域。
 
 ## 状态机 {#state-machine}
 
@@ -51,31 +51,31 @@
   - 我们因此将 `LOADING` 和 `UNLOADING` 称为 **惰性状态 (Inert State)**，其他状态称为非惰性状态。当插件正处于某个方向上的惰性状态时，反方向的状态转移需要等到插件即将进入下一个非惰性状态时才被执行或丢弃。
 
 - 当 `LOADING` 或 `UNLOADING` 执行过程中发生错误，插件会回收所有残存的副作用，随后进入 `FAILED` 状态。插件无法从此状态恢复到上述正常流程中。
-- 当插件被 [移除](#scope-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。
+- 当插件被 [移除](#fiber-dispose) 时，会先进行副作用回收，随后进入 `DISPOSED` 状态。
 
 ## 实例属性
 
-### scope.ctx
+### fiber.ctx
 
 - **类型:** [`Context`](./context.md)
 
 插件作用域的根上下文。
 
-### scope.config
+### fiber.config
 
 - **类型:** `any`
 
 插件配置。
 
-### scope.state
+### fiber.state
 
-- **类型:** [`ScopeState`](#state-machine)
+- **类型:** [`FiberState`](../../guide/advanced/lifecycle.md#state-machine)
 
 插件运行状态。
 
 ## 实例方法
 
-### scope.effect(callback, label?) <badge>混入</badge>
+### fiber.effect(callback, label?) <badge>混入</badge>
 
 - **callback:** `() => Effect` 回调函数
 - **label:** `string` 标签
@@ -97,10 +97,10 @@ type Effect =
 当 `callback` 同步或异步地返回函数时，该函数会被视为副作用回收。当 `callback` 返回同步或异步的迭代器时，迭代器中的每一个 `yield` 都应该返回一个函数，视为这一阶段的副作用回收。存在多个副作用回收函数时，返回的函数将会倒序且异步地执行每一个副作用回收函数。
 
 ```ts twoslash
-import { EffectScope } from 'cordis'
-declare const scope: EffectScope
+import { Fiber } from 'cordis'
+declare const fiber: Fiber
 // ---cut---
-const dispose = scope.effect(function* () {
+const dispose = fiber.effect(function* () {
   yield () => console.log('副作用 1')
   yield async () => console.log('副作用 2')
 })
@@ -113,20 +113,20 @@ await dispose() // 依次输出：副作用 2, 副作用 1
 如果 `callback` 异步地返回函数 (注意不是返回异步的函数) 或返回异步迭代器，则此方法返回时 `callback` 可能尚未被执行完毕，并且其中的错误也不会被抛出。你可以通过 `await` 这个返回值来等待 `callback` 的异步执行，它会返回一个新的 `Disposable` 函数。
 
 ```ts twoslash
-import { EffectScope } from 'cordis'
-declare const scope: EffectScope
+import { Fiber } from 'cordis'
+declare const fiber: Fiber
 declare const callback: () => Promise<() => void>
 // ---cut---
-const dispose = scope.effect(callback)
+const dispose = fiber.effect(callback)
 await dispose() // 等待异步 callback 执行完成，然后回收副作用
 ```
 
 ```ts twoslash
-import { EffectScope } from 'cordis'
-declare const scope: EffectScope
+import { Fiber } from 'cordis'
+declare const fiber: Fiber
 declare const callback: () => Promise<() => void>
 // ---cut---
-const dispose = await scope.effect(callback)
+const dispose = await fiber.effect(callback)
 //              ^^^^^
                 // 等待异步 callback 执行完成
 await dispose() // 回收副作用
@@ -135,11 +135,11 @@ await dispose() // 回收副作用
 特别地，如果 `callback` 返回异步迭代器，则调用返回的副作用回收函数时，该迭代器可能尚未迭代完毕。此时迭代器将会等待执行到下一个 `yield` 处，随后回收到此为止的副作用。
 
 ```ts twoslash
-import { EffectScope } from 'cordis'
-declare const scope: EffectScope
+import { Fiber } from 'cordis'
+declare const fiber: Fiber
 declare function sleep(ms: number): Promise<void>
 // ---cut---
-const dispose = scope.effect(async function* () {
+const dispose = fiber.effect(async function* () {
   await sleep(1000)
   yield () => console.log('副作用 1')
   await sleep(1000)
@@ -152,7 +152,7 @@ await sleep(1500) // 此时上述第二个 sleep(1000) 尚未执行完毕
 await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 ```
 
-### scope.update(config)
+### fiber.update(config)
 
 - **config:** `any` 新的插件配置
 
@@ -160,19 +160,19 @@ await dispose()   // 将在 500ms 后依次输出：副作用 2, 副作用 1
 
 默认情况下，插件会检测新旧配置是否 `deepEqual`，如果发生了变化，则会停用并重新启用作用域。可以通过 [`internal/update`](./events.md#internal-update) 事件来手动控制这一行为。
 
-### scope.restart() <badge type="warning">实验性</badge>
+### fiber.restart() <badge type="warning">实验性</badge>
 
 停用并重新启用作用域。
 
-### scope.dispose()
+### fiber.dispose()
 
 - **返回值:** `Promise<void>`
 
 停用并移除插件。
 
-如果在根作用域上调用此方法，则会回收根作用域上的所有副作用 (相当于回到 `new Context()` 的状态)，但并不会将自身 [`state`](#scope-state) 设置为 `DISPOSED`。
+如果在根作用域上调用此方法，则会回收根作用域上的所有副作用 (相当于回到 `new Context()` 的状态)，但并不会将自身 [`state`](#fiber-state) 设置为 `DISPOSED`。
 
-### scope.then(onFulfilled, onRejected)
+### fiber.then(onFulfilled, onRejected)
 
 - **onFulfilled:** `() => void` 成功时的回调函数
 - **onRejected:** `(reason: any) => void` 失败时的回调函数

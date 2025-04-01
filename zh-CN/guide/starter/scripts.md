@@ -34,10 +34,10 @@ Cordis 提供了一套命令行工具，用于读取配置文件并启动应用�
 yarn dev
 ```
 ```npm
-npm dev
+npm run dev
 ```
 ```pnpm
-pnpm dev
+pnpm run dev
 ```
 :::
 

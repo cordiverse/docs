@@ -8,7 +8,7 @@
 
 - **plugin:** `Plugin` 要加载的插件
 - **config:** `any` 插件配置
-- **返回值:** [`EffectScope`](./effect-scope.md) 插件作用域
+- **返回值:** [`Fiber`](./fiber.md) 插件作用域
 
 加载一个插件。
 
@@ -16,7 +16,7 @@
 
 - **inject:** `Inject` 依赖的服务信息
 - **callback:** `(ctx: Context) => any` 要加载的插件
-- **返回值:** [`EffectScope`](./effect-scope.md) 插件作用域
+- **返回值:** [`Fiber`](./fiber.md) 插件作用域
 
 加载一个存在服务依赖的插件。实际上是下面写法的语法糖：
 

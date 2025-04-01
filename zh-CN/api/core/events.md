@@ -50,10 +50,10 @@
 
 ## 内置事件
 
-### 'internal/plugin'(scope)
+### 'internal/plugin'(fiber)
 
 - **触发模式:** `emit`
-- **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
+- **fiber:** [`Fiber`](./fiber.md) 插件作用域
 
 插件被加载或卸载时触发。
 
@@ -84,10 +84,10 @@
 type DispatchMode = 'emit' | 'bail' | 'parallel' | 'serial' | 'waterfall'
 ```
 
-### 'internal/update'(scope, config) <badge type="warning">实验性</badge>
+### 'internal/update'(fiber, config) <badge type="warning">实验性</badge>
 
 - **触发模式:** `bail`
-- **scope:** [`EffectScope`](./effect-scope.md) 插件作用域
+- **fiber:** [`Fiber`](./fiber.md) 插件作用域
 - **config:** `any` 新的插件配置
 - **返回值:** `boolean`
 
