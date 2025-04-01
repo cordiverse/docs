@@ -4,27 +4,6 @@
 
 对于已经有 IoC / DI 概念的同学来说，服务就是一种类似于 IoC 的实现 (但并非通过 DI 实现)。Service API 通过 TypeScript 特有的 **声明合并 (Declaration Merging)** 机制提供了容器内服务的快速访问。
 
-## 服务的类型
-
-Cordis 中的服务可以分为大致三种类型。对于每一种我都给出了一些例子。
-
-第一种是由 **Cordis 自带的服务**。只要有上下文对象，你就可以随时访问这些服务。
-
-- ctx.model：提供数据模型
-- ctx.i18n：提供国际化能力
-
-第二种是由 **Cordis 所定义但并未实现的服务**。你可以选择适当的插件来实现它们。在你安装相应的插件之前，相关的功能是无法访问的。
-
-- ctx.assets：转存资源文件
-- ctx.database：封装数据库操作
-
-实现特定服务的插件名通常以服务名作为前缀，例如 assets-local, database-mysql 等等。这并非强制的要求，但我们建议插件开发者也都遵循这个规范，这有助于让使用者对你插件的功能建立一个更明确的认识。
-
-最后一种则是 **由插件定义和实现的服务**。通常情况下你需要声明这些服务作为依赖。关于插件与服务的依赖关系，会在下面具体介绍。
-
-- ctx.console：网页控制台
-- ctx.puppeteer：浏览器截图
-
 ## 服务的依赖关系
 
 前面从服务提供者的角度提供了解决方案，现在让我们把视角转换到服务的使用者上。假设你正在开发名为 dialogue 的问答系统，并且这个插件依赖多个服务：
@@ -298,19 +277,19 @@ class Console extends Service {
 
 如果你打算将插件发布到插件市场，我们建议在插件的 `package.json` 中对其所提供和使用的服务进行声明。这些字段将显示在控制台中插件的详情页中，帮助使用者更好地理解插件的功能。
 
-```json title=package.json
+```json title=package.json {3-7}
 {
   "cordis": {
-    "service": {
-      "required": ["database"],
-      "optional": ["assets", "console"],
-      "implements": ["dialogue"]
+    "provide": ["foo"],
+    "inject": {
+      "timer": true,
+      "logger": false
     }
   }
 }
 ```
 
-在这里，`required` 对应于必需依赖，`optional` 对应于可选依赖，`implements` 对应于提供的服务。如果你的插件没有使用或提供服务，那么对应的字段可以省略。
+这里的 `provide` 和 `inject` 字段与插件的对应属性类似。
 
 ### 关于 `peerDependencies` {#peer-vs-dep}
 
@@ -324,57 +303,120 @@ class Console extends Service {
 
 #### 情况一：插件仅导入了类型声明
 
-这是绝大部分的情况。在这种情况下，我们无需声明 `peerDependencies`，但建议把依赖加入 `devDependencies` 中。下面将以 puppeteer 插件提供的服务为例介绍：
+在绝大部分情况下，你的插件只需要其他包提供的服务本身。在这种情况下，我们无需声明 `peerDependencies`。下面将以 [Timer](../../api/std/timer.md) 服务为例介绍：
 
-```ts
-// import {} 的意思是，我们只需要类型声明，而不需要导入任何内容
-// 在编译后，这个语句会被移除，不会引入任何副作用
-import {} from 'cordis-plugin-puppeteer'
+```ts twoslash
+import { Context } from 'cordis'
+// import type 的意思是，我们只需要类型声明，而不需要导入任何值
+import type {} from '@cordisjs/plugin-timer'
 
-// 通过 inject 属性声明依赖，并通过 ctx 来访问服务
-export const inject = ['puppeteer']
+export const inject = ['timer']
+
 export function apply(ctx: Context) {
-  ctx.puppeteer.render()
+  ctx.setTimeout(() => {
+    // do something
+  }, 1000)
 }
 ```
 
-此时插件的 `package.json` 可以这样写：
+此时插件的 `package.json` 可以这样写 (只将依赖加入 `devDependencies`)：
 
 ```json title=package.json
 {
-  "service": {
-    "required": ["puppeteer"]
+  "cordis": {
+    "inject": ["timer"]
   },
   "devDependencies": {
-    "cordis-plugin-puppeteer": "^2.0.0"
+    "@cordisjs/plugin-timer": "^1.0.2"
   }
 }
 ```
 
 #### 情况二：插件导入了类型声明以外的内容
 
-一个典型的例子是 console 服务。一些控制台扩展需要从 `@cordisjs/plugin-console` 中导入 `DataService` 基类。此时你的代码应该是这样的：
+如果你的插件不仅需要访问另一个包提供的服务，还需要访问其导出的其他内容 (如函数)，那么你就需要在 `peerDependencies` 中声明这个依赖。官方插件并没有这样的例子，下面虚构了一个 whatever 插件：
 
-```ts
-import { DataService } from '@cordisjs/plugin-console'
+```ts twoslash
+// @filename: global.d.ts
+declare module 'cordis-plugin-whatever' {
+  import { Context } from 'cordis'
+  export function helper(): void
+}
 
-export class ExamplePlugin extends DataService {
-  // ...
+// @filename: index.ts
+// ---cut---
+import { Context } from 'cordis'
+// 这里导入的 helper 具有实际值，因此不能写 import type
+import { helper } from 'cordis-plugin-whatever'
+
+export const inject = ['whatever']
+
+export function apply(ctx: Context) {
+  helper()
 }
 ```
 
-此时你需要同时声明 `peerDependencies` 和 `devDependencies`：
+此时插件的 `package.json` 中需要同时声明 `peerDependencies` 和 `devDependencies`：
 
 ```json
 {
-  "service": {
-    "required": ["console"]
+  "cordis": {
+    "inject": ["whatever"]
   },
   "peerDependencies": {
-    "@cordisjs/plugin-console": "^5.13.0"
+    "cordis-plugin-whatever": "^1.2.3"
   },
   "devDependencies": {
-    "@cordisjs/plugin-console": "^5.13.0"
+    "cordis-plugin-whatever": "^1.2.3"
+  }
+}
+```
+
+#### 情况三：插件加载了其他包导出的插件
+
+如果你的插件直接加载了其他包导出的插件，那么你只需直接将这个包声明进 `dependencies`。如果这个包提供了服务，为了不把这个服务泄露到其他上下文中，你还需要通过 `isolate` 属性来创建隔离域：
+
+```ts twoslash
+// @filename: global.d.ts
+declare module 'cordis-plugin-whatever' {
+  import { Context, Service } from 'cordis'
+  module 'cordis' {
+    interface Context {
+      whatever: Whatever
+    }
+  }
+  export default class Whatever extends Service {
+    constructor(ctx: Context)
+    method(): void
+  }
+}
+
+// @filename: index.ts
+// ---cut---
+import { Context } from 'cordis'
+import Whatever from 'cordis-plugin-whatever'
+
+export const inject = {
+  // 带隔离域的可选服务
+  whatever: {
+    required: false,
+    isolate: true,
+  },
+}
+
+export async function apply(ctx: Context) {
+  // 使用 await 等待服务加载完成
+  await ctx.plugin(Whatever)
+  ctx.whatever.method()
+}
+```
+
+此时你的 `package.json` 差不多是这样 (无需声明 `inject`，因为服务是插件内部提供的)：
+
+```json
+{
+  "dependencies": {
+    "cordis-plugin-whatever": "^1.2.3"
   }
 }
 ```

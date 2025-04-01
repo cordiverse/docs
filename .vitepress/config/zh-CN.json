@@ -92,9 +92,6 @@
           "text": "认识插件",
           "link": "/guide/essential/index.md"
         }, {
-          "text": "生命周期",
-          "link": "/guide/essential/lifecycle.md"
-        }, {
           "text": "服务与依赖",
           "link": "/guide/essential/service.md"
         }, {
@@ -102,7 +99,7 @@
           "link": "/guide/essential/config.md"
         }]
       }, {
-        "text": "CLI",
+        "text": "配置",
         "items": [{
           "text": "配置文件",
           "link": "/guide/loader/index.md"
@@ -117,7 +114,16 @@
           "link": "/guide/loader/hmr.md"
         }]
       }, {
-        "text": "控制台",
+        "text": "进阶",
+        "items": [{
+          "text": "生命周期",
+          "link": "/guide/advanced/lifecycle.md"
+        }, {
+          "text": "框架开发",
+          "link": "/guide/advanced/framework.md"
+        }]
+      }, {
+        "text": "WebUI",
         "items": [{
           "text": "网页控制台",
           "link": "/guide/webui/index.md"
