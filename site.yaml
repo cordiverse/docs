@@ -1,0 +1,42 @@
+# Sources, top navigation and sidebars of the site.
+#
+# - sources: documentation sources by id (kebab-case; "site" is reserved), each with
+#   - repo: GitHub repository
+#   - branch: branch checked out in CI (default: main)
+#   - path: content directory inside the repository, containing docs.yaml
+#   - mounts: URL paths (starting and ending with /) of the fragments declared in docs.yaml;
+#     unmounted fragments are not built
+# - nav: VitePress navigation items, passed as-is
+# - sidebar: sidebars by URL path (starting and ending with /); each value is either
+#   - <source>:<fragment>, a mounted fragment used as the whole sidebar, or
+#   - a list of sidebar items in the docs.yaml grammar (site-owned pages relative to the
+#     key's directory, { text, items }, { link, items }), plus top-level
+#     { include: <source>:<fragment> } items splicing mounted fragments
+#   A fragment is mounted under the key of its sidebar and included in at most one sidebar.
+#
+# `yarn sources link` points .sources/<id> at the content directory of a local checkout;
+# `yarn sources clone` clones the branches (for CI). Every mount point docs/<path> is a
+# generated symbolic link and must be listed in .gitignore.
+
+sources:
+  cordis:
+    repo: cordiverse/cordis
+    branch: docs-release
+    path: docs
+    mounts:
+      guide: /guide/cordis/
+      std: /guide/std/
+      reference: /reference/cordis/
+
+nav:
+  - text: Guide
+    activeMatch: ^/guide/
+    items:
+      - { text: Cordis, link: /guide/cordis/, activeMatch: ^/guide/cordis/ }
+      - { text: Standard Components, link: /guide/std/, activeMatch: ^/guide/std/ }
+  - { text: Reference, link: /reference/cordis/, activeMatch: ^/reference/ }
+
+sidebar:
+  /guide/cordis/: cordis:guide
+  /guide/std/: cordis:std
+  /reference/cordis/: cordis:reference
