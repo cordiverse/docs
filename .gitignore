@@ -17,6 +17,7 @@ npm-debug.log
 yarn-debug.log
 yarn-error.log
 *.tsbuildinfo
+deploy.log
 
 # source content directories (see the sources in site.yaml)
 /.sources/

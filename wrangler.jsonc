@@ -1,0 +1,13 @@
+{
+  // The Worker serves the VitePress output as static assets and has no script code. Bind the
+  // custom domain once in the dashboard (Workers & Pages -> cordis-docs -> Settings -> Domains
+  // & Routes), so that a deploy token scoped to this Worker never needs zone permissions.
+  "name": "cordis-docs",
+  "compatibility_date": "2026-12-01",
+  // The VitePress output is served as static assets by a Worker without script code.
+  "assets": {
+    "directory": ".vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

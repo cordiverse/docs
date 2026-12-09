@@ -5,8 +5,6 @@ on:
     branches:
       - main
   pull_request:
-  # Also run by a source repository after its docs-release branch changes; the inputs only
-  # identify the trigger, as every build checks out the latest release branches.
   workflow_dispatch:
     inputs:
       source:
@@ -16,8 +14,6 @@ on:
         description: Commit of the source repository
         required: false
 
-# Every build checks out the latest release branches of all sources, so a newer production
-# build supersedes an older one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
   cancel-in-progress: true
@@ -48,26 +44,29 @@ jobs:
         run: yarn sources clone
       - name: Build
         run: yarn build
-
-      # Production deploys to the main branch of the Pages project; a pull request from this
-      # repository deploys a preview to the branch pr-<number>. Pull requests from forks have no
-      # access to the secrets and are only built.
       - name: Deploy
-        id: deploy
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: >-
-            pages deploy .vitepress/dist --project-name=cordis-docs
-            --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            yarn wrangler versions upload --preview-alias "pr-${{ github.event.number }}" | tee deploy.log
+          else
+            yarn wrangler deploy | tee deploy.log
+          fi
       - name: Comment preview
-        if: github.event_name == 'pull_request' && steps.deploy.outcome == 'success'
+        if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          URL: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}
         run: |
-          body="Preview: $URL"
+          set -euo pipefail
+          url=$(grep -oE 'https://[A-Za-z0-9._-]+\.workers\.dev[^ ]*' deploy.log | tail -1 || true)
+          if [ -z "$url" ]; then
+            echo "no preview URL in the deployment output"
+            exit 0
+          fi
+          body="Preview: $url"
           gh pr comment ${{ github.event.number }} --edit-last --body "$body" 2>/dev/null \
             || gh pr comment ${{ github.event.number }} --body "$body"
