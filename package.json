@@ -1,32 +1,21 @@
 {
   "name": "@cordisjs/docs",
-  "packageManager": "yarn@4.5.3",
   "private": true,
-  "version": "1.0.0",
   "type": "module",
-  "main": "index.js",
-  "author": "Shigma <shigma10826@gmail.com>",
   "license": "MIT",
+  "packageManager": "yarn@4.14.1",
   "scripts": {
-    "dev": "vitepress dev . --port 6514 --open",
-    "build": "vitepress build ."
+    "dev": "vitepress dev .",
+    "build": "vitepress build .",
+    "preview": "vitepress preview .",
+    "sources": "docs-cli sources"
   },
   "devDependencies": {
-    "@cordisjs/vitepress": "^4.1.1",
-    "@shikijs/vitepress-twoslash": "^3.2.1",
-    "@types/node": "^22.13.11",
-    "@vueuse/core": "^13.0.0",
-    "cross-env": "^7.0.3",
-    "markdown-it-mathjax3": "^4.3.2",
-    "sass": "^1.86.0",
-    "typescript": "^5.8.2",
-    "vitepress": "2.0.0-alpha.4"
-  },
-  "dependencies": {
-    "@cordisjs/plugin-http": "^1.1.0",
-    "@cordisjs/plugin-server": "^1.2.0",
-    "@cordisjs/plugin-timer": "^1.0.2",
-    "@cordisjs/plugin-webui": "^0.3.0",
-    "cordis": "^4.0.0-beta.0"
+    "@cordisjs/docs-cli": "^0.2.0",
+    "@cordisjs/docs-theme": "^0.2.0",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "^3.5.25"
   }
 }

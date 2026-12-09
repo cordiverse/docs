@@ -1,11 +1,7 @@
-bin
-lib
+node_modules
 dist
-temp
 cache
 .temp
-.cache
-.data
 
 .pnp.*
 .yarn/*
@@ -15,24 +11,22 @@ cache
 !.yarn/sdks
 !.yarn/versions
 
-yarn.lock
 package-lock.json
 pnpm-lock.yaml
-
-yalc.lock
-node_modules
 npm-debug.log
 yarn-debug.log
 yarn-error.log
-package-lock.json
-tsconfig.tsbuildinfo
-report.*.json
+*.tsbuildinfo
 
-.eslintcache
+# source content directories (see the sources in site.yaml)
+/.sources/
+
+# mount points generated from the mounts in site.yaml; every mount point needs an entry
+/docs/guide/cordis
+/docs/guide/std
+/docs/reference/cordis
+
+.agents
 .DS_Store
 .idea
 .vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
