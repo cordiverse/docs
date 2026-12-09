@@ -2,34 +2,72 @@ name: Deploy
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+  # Also run by a source repository after its docs-release branch changes; the inputs only
+  # identify the trigger, as every build checks out the latest release branches.
   workflow_dispatch:
+    inputs:
+      source:
+        description: Repository whose release branch changed
+        required: false
+      sha:
+        description: Commit of the source repository
+        required: false
+
+# Every build checks out the latest release branches of all sources, so a newer production
+# build supersedes an older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
 
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - name: Install Corepack
+        run: npm install -g --force corepack@latest
       - name: Enable Corepack
         run: corepack enable
       - name: Install
-        run: yarn --no-immutable
+        run: yarn
+      - name: Check out sources
+        run: yarn sources clone
       - name: Build
         run: yarn build
+
+      # Production deploys to the main branch of the Pages project; a pull request from this
+      # repository deploys a preview to the branch pr-<number>. Pull requests from forks have no
+      # access to the secrets and are only built.
       - name: Deploy
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: peaceiris/actions-gh-pages@v3
+        id: deploy
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: cloudflare/wrangler-action@v3
         with:
-          personal_token: ${{ secrets.WORKFLOW_TOKEN }}
-          external_repository: cordis-bot/cordis-docs
-          publish_branch: main
-          publish_dir: .vitepress/dist
-          force_orphan: true
-          enable_jekyll: true
-          commit_message: '[skip ci] deploy'
-          user_name: 'cordis-bot'
-          user_email: 'bot.cordis@gmail.com'
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            pages deploy .vitepress/dist --project-name=cordis-docs
+            --branch=${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+      - name: Comment preview
+        if: github.event_name == 'pull_request' && steps.deploy.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.pages-deployment-alias-url || steps.deploy.outputs.deployment-url }}
+        run: |
+          body="Preview: $URL"
+          gh pr comment ${{ github.event.number }} --edit-last --body "$body" 2>/dev/null \
+            || gh pr comment ${{ github.event.number }} --body "$body"
