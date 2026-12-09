@@ -8,7 +8,7 @@ name: Preview
 #
 #   preview:
 #     needs: build
-#     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+#     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.build.outputs.docs == 'true'
 #     uses: cordiverse/docs/.github/workflows/preview.yml@main
 #     with:
 #       path: docs
@@ -18,8 +18,7 @@ name: Preview
 #       pull-requests: write
 #     secrets: inherit
 #
-# For a source repository, the preview is deployed only when the pull request changes its
-# content directory. The preview URL is
+# The caller decides for which pull requests a preview is deployed. The preview URL is
 # `<repository name>-pr-<number>-<worker name>.<subdomain>.workers.dev`.
 
 on:
@@ -44,38 +43,7 @@ env:
   SOURCE_DIR: .sources/.preview
 
 jobs:
-  changes:
-    runs-on: ubuntu-latest
-
-    permissions:
-      pull-requests: read
-
-    outputs:
-      changed: ${{ steps.check.outputs.changed }}
-
-    steps:
-      - name: Check
-        id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CONTENT: ${{ inputs.path }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_REPOSITORY" = "$SITE_REPO" ]; then
-            echo changed=true >> "$GITHUB_OUTPUT"
-          elif [ -z "$CONTENT" ]; then
-            echo "the input path is required for a source repository" >&2
-            exit 1
-          elif gh api "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.number }}/files" --paginate --jq '.[].filename' \
-              | grep -q "^${CONTENT%/}/"; then
-            echo changed=true >> "$GITHUB_OUTPUT"
-          else
-            echo "The pull request does not change $CONTENT/."
-          fi
-
   deploy:
-    needs: changes
-    if: needs.changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
 
     concurrency:

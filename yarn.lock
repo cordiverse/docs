@@ -119,10 +119,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-cli@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@cordisjs/docs-cli@npm:0.2.0"
+"@cordisjs/docs-cli@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "@cordisjs/docs-cli@npm:0.2.1"
   dependencies:
+    chokidar: "npm:^5.0.0"
     markdown-it: "npm:^14.1.0"
     markdown-it-container: "npm:^4.0.0"
     prompts: "npm:^2.4.2"
@@ -135,15 +136,15 @@ __metadata:
       optional: true
   bin:
     docs-cli: lib/bin.js
-  checksum: 10c0/ef4eb0893e528994757d5f5243c92b7ac5dfc9aa3f86470d5ddcd278ed7e44e6aa00030d9e1999ce1dce4f0e1649b84ef8dd5a2ef5cedc6f525d6527b157b585
+  checksum: 10c0/e58abe905997228c06a06beb4c8d8762663e4611fd5131976634c40bc8b260bb2b0baaf1cb0d09c827f122dc26d3493d19b8467719c5ac85c8167a77cdb4ef44
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-theme@npm:^0.2.0":
-  version: 0.2.1
-  resolution: "@cordisjs/docs-theme@npm:0.2.1"
+"@cordisjs/docs-theme@npm:^0.2.2":
+  version: 0.2.2
+  resolution: "@cordisjs/docs-theme@npm:0.2.2"
   dependencies:
-    "@cordisjs/docs-cli": "npm:^0.2.0"
+    "@cordisjs/docs-cli": "npm:^0.2.1"
     "@shikijs/twoslash": "npm:4.6.1"
     "@shikijs/vitepress-twoslash": "npm:4.6.1"
     "@vueuse/core": "npm:^15.1.0"
@@ -155,7 +156,7 @@ __metadata:
   peerDependencies:
     vitepress: 2.0.0-alpha.21
     vue: ^3.5.25
-  checksum: 10c0/faec3572da5bfee1cea8305acd86126d85d0aca0c0b509cf6f8893b669b2f73c7324f7e1563ac2295bcc28c0c8a9cf8834033aa2ed8f2f642b606acd3218e2c7
+  checksum: 10c0/afb01be10ecdddb2358c6837d60877ce2454eaabbfed19e7469ec50feb81c59f481fd86b1dfa89018ab7f24d8047c658c4d4b7ce4eadfef0452ae51fd4ffa8fd
   languageName: node
   linkType: hard
 
@@ -163,8 +164,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@cordisjs/docs@workspace:."
   dependencies:
-    "@cordisjs/docs-cli": "npm:^0.2.0"
-    "@cordisjs/docs-theme": "npm:^0.2.0"
+    "@cordisjs/docs-cli": "npm:^0.2.1"
+    "@cordisjs/docs-theme": "npm:^0.2.2"
     "@types/node": "npm:^24.10.1"
     typescript: "npm:^5.9.3"
     vitepress: "npm:2.0.0-alpha.21"
