@@ -1,0 +1,162 @@
+name: Preview
+
+# Deploys a preview of the site for a pull request, either of this repository or of a source
+# repository declared in site.yaml. The caller runs this workflow only for pull requests from
+# branches of its own repository, whose workflows receive the deployment secrets. A source
+# repository calls it after a job that uploads the generated files of its content directory
+# (`.release/`) as an artifact:
+#
+#   preview:
+#     needs: build
+#     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+#     uses: cordiverse/docs/.github/workflows/preview.yml@main
+#     with:
+#       path: docs
+#       artifact: docs-release
+#     permissions:
+#       contents: read
+#       pull-requests: write
+#     secrets: inherit
+#
+# For a source repository, the preview is deployed only when the pull request changes its
+# content directory. The preview URL is
+# `<repository name>-pr-<number>-<worker name>.<subdomain>.workers.dev`.
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Content directory of the calling source repository
+        type: string
+        required: false
+      artifact:
+        description: Artifact of the calling run that contains the `.release/` directory of the content directory
+        type: string
+        required: false
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: true
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+
+env:
+  SITE_REPO: cordiverse/docs
+  SOURCE_DIR: .sources/.preview
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+
+    permissions:
+      pull-requests: read
+
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+
+    steps:
+      - name: Check
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONTENT: ${{ inputs.path }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REPOSITORY" = "$SITE_REPO" ]; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          elif [ -z "$CONTENT" ]; then
+            echo "the input path is required for a source repository" >&2
+            exit 1
+          elif gh api "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.number }}/files" --paginate --jq '.[].filename' \
+              | grep -q "^${CONTENT%/}/"; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          else
+            echo "The pull request does not change $CONTENT/."
+          fi
+
+  deploy:
+    needs: changes
+    if: needs.changes.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+
+    concurrency:
+      group: preview-${{ github.repository }}-${{ github.event.number }}
+      cancel-in-progress: true
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ env.SITE_REPO }}
+          ref: ${{ github.repository == env.SITE_REPO && github.ref || 'main' }}
+      - name: Check out the source
+        if: github.repository != env.SITE_REPO
+        uses: actions/checkout@v6
+        with:
+          path: ${{ env.SOURCE_DIR }}
+      - name: Download the generated files
+        if: github.repository != env.SITE_REPO && inputs.artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ env.SOURCE_DIR }}/${{ inputs.path }}/.release
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - name: Install Corepack
+        run: npm install -g --force corepack@latest
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install
+        run: yarn
+      - name: Check out sources
+        run: |
+          set -euo pipefail
+          yarn sources clone
+          if [ "$GITHUB_REPOSITORY" != "$SITE_REPO" ]; then
+            yarn sources link "$GITHUB_REPOSITORY=$SOURCE_DIR"
+          fi
+      - name: Build
+        run: yarn build
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NUMBER: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          # An alias consists of lowercase letters, digits and dashes, begins with a letter, and
+          # forms with the Worker name a DNS label of at most 63 characters.
+          worker=$(grep -oE '"name": *"[^"]+"' wrangler.jsonc | head -1 | cut -d'"' -f4)
+          suffix="-pr-$NUMBER"
+          name=$(printf '%s' "${GITHUB_REPOSITORY#*/}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^[^a-z]+//; s/-+$//')
+          name=${name:0:$((63 - ${#worker} - 1 - ${#suffix}))}
+          alias="${name%-}$suffix"
+          yarn wrangler versions upload --preview-alias "$alias" \
+            --message "Preview of $GITHUB_REPOSITORY#$NUMBER" | tee deploy.log
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          url=$(grep -oE 'https://[A-Za-z0-9._-]+\.workers\.dev[^ ]*' deploy.log | tail -1 || true)
+          if [ -z "$url" ]; then
+            echo "no preview URL in the deployment output"
+            exit 0
+          fi
+          # The comment is found by its marker, since other workflows comment as the same user.
+          marker='<!-- cordis-docs-preview -->'
+          body=$(printf '%s\nDocs preview of %s: %s' "$marker" "$HEAD" "$url")
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
+          fi
