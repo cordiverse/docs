@@ -56,18 +56,18 @@ jobs:
 
     steps:
       - name: Check out the site
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.SITE_REPO }}
           ref: ${{ github.repository == env.SITE_REPO && github.ref || 'main' }}
       - name: Check out the source
         if: github.repository != env.SITE_REPO
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: ${{ env.SOURCE_DIR }}
       - name: Download the generated files
         if: github.repository != env.SITE_REPO && inputs.artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact }}
           path: ${{ env.SOURCE_DIR }}/${{ inputs.path }}/.release

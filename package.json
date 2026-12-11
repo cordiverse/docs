@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@cordisjs/docs-cli": "^0.2.1",
-    "@cordisjs/docs-theme": "^0.2.2",
+    "@cordisjs/docs-theme": "^0.2.3",
     "@types/node": "^24.10.1",
     "typescript": "^5.9.3",
     "vitepress": "2.0.0-alpha.21",

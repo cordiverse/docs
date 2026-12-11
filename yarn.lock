@@ -140,9 +140,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-theme@npm:^0.2.2":
-  version: 0.2.2
-  resolution: "@cordisjs/docs-theme@npm:0.2.2"
+"@cordisjs/docs-theme@npm:^0.2.3":
+  version: 0.2.3
+  resolution: "@cordisjs/docs-theme@npm:0.2.3"
   dependencies:
     "@cordisjs/docs-cli": "npm:^0.2.1"
     "@shikijs/twoslash": "npm:4.6.1"
@@ -151,12 +151,13 @@ __metadata:
     el-scrollbar: "npm:^2.0.0"
     js-yaml: "npm:^4.1.1"
     markdown-it: "npm:^14.1.0"
+    markdown-it-container: "npm:^4.0.0"
     sass: "npm:^1.108.2"
     yaml: "npm:^2.8.0"
   peerDependencies:
     vitepress: 2.0.0-alpha.21
     vue: ^3.5.25
-  checksum: 10c0/afb01be10ecdddb2358c6837d60877ce2454eaabbfed19e7469ec50feb81c59f481fd86b1dfa89018ab7f24d8047c658c4d4b7ce4eadfef0452ae51fd4ffa8fd
+  checksum: 10c0/2efb6767cae6b21f595879db2e2342fea60dc03767235f62f4847e5c5dcde8e22f4aaa5ce343f576393e9cad591a886b5d35216449d6a16903334d2627cd670e
   languageName: node
   linkType: hard
 
@@ -165,7 +166,7 @@ __metadata:
   resolution: "@cordisjs/docs@workspace:."
   dependencies:
     "@cordisjs/docs-cli": "npm:^0.2.1"
-    "@cordisjs/docs-theme": "npm:^0.2.2"
+    "@cordisjs/docs-theme": "npm:^0.2.3"
     "@types/node": "npm:^24.10.1"
     typescript: "npm:^5.9.3"
     vitepress: "npm:2.0.0-alpha.21"
