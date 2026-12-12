@@ -38,9 +38,11 @@ nav:
     items:
       - { text: Cordis, link: /guide/cordis/, activeMatch: ^/guide/cordis/ }
       - { text: Standard Components, link: /guide/std/, activeMatch: ^/guide/std/ }
-  - { text: Reference, link: /reference/cordis/, activeMatch: ^/reference/ }
+  - { text: Reference, link: /reference/, activeMatch: ^/reference/ }
 
 sidebar:
   /guide/cordis/: cordis:guide
   /guide/std/: cordis:std
-  /reference/cordis/: cordis:reference
+  /reference/:
+    - index.md
+    - { include: cordis:reference }
