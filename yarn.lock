@@ -140,9 +140,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-theme@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@cordisjs/docs-theme@npm:0.3.0"
+"@cordisjs/docs-theme@npm:^0.3.1":
+  version: 0.3.1
+  resolution: "@cordisjs/docs-theme@npm:0.3.1"
   dependencies:
     "@cordisjs/docs-cli": "npm:^0.3.0"
     "@shikijs/twoslash": "npm:4.6.1"
@@ -157,7 +157,7 @@ __metadata:
   peerDependencies:
     vitepress: 2.0.0-alpha.21
     vue: ^3.5.25
-  checksum: 10c0/3ad7031c38fcc1a3c446774073c9c823a2e1f4441a34b462e4a9392285a119cc979864d9af1e1acdbd76d01f187d6f981e32cbebc83aefd40725812757fec9fc
+  checksum: 10c0/e6b06006b3f27365567a5c4ca328814d8c75a5d6b94450cae552a95410f29bfbdcd625fc6df0e42d3504e0ec011a8a29ffb5f8f28d7c8d6cedbb5336161df348
   languageName: node
   linkType: hard
 
@@ -166,7 +166,7 @@ __metadata:
   resolution: "@cordisjs/docs@workspace:."
   dependencies:
     "@cordisjs/docs-cli": "npm:^0.3.0"
-    "@cordisjs/docs-theme": "npm:^0.3.0"
+    "@cordisjs/docs-theme": "npm:^0.3.1"
     "@types/node": "npm:^24.10.1"
     typescript: "npm:^5.9.3"
     vitepress: "npm:2.0.0-alpha.21"
