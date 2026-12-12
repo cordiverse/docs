@@ -119,9 +119,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-cli@npm:^0.3.1":
-  version: 0.3.1
-  resolution: "@cordisjs/docs-cli@npm:0.3.1"
+"@cordisjs/docs-cli@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@cordisjs/docs-cli@npm:0.4.0"
   dependencies:
     chokidar: "npm:^5.0.0"
     markdown-it: "npm:^14.1.0"
@@ -136,15 +136,15 @@ __metadata:
       optional: true
   bin:
     docs-cli: lib/bin.js
-  checksum: 10c0/4a84b455e6cc1bcd0c9e61310dbd0a9bf83bd3f4a6d613acd7a0ae50301c4d9fc95bf353cdf42dbdda28df9244d650f0634fdb756d06ff3465e6ad34fb079b00
+  checksum: 10c0/5347cea1ac8ec24854a6e34ba141612ae5a8e873297437c5b6940cf0ff195e29b8fb387984777480540351503ef49fdc451d68d9503bd01a80a52b3f4bc1f5a7
   languageName: node
   linkType: hard
 
-"@cordisjs/docs-theme@npm:^0.3.2":
-  version: 0.3.2
-  resolution: "@cordisjs/docs-theme@npm:0.3.2"
+"@cordisjs/docs-theme@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@cordisjs/docs-theme@npm:0.4.0"
   dependencies:
-    "@cordisjs/docs-cli": "npm:^0.3.1"
+    "@cordisjs/docs-cli": "npm:^0.4.0"
     "@shikijs/twoslash": "npm:4.6.1"
     "@shikijs/vitepress-twoslash": "npm:4.6.1"
     "@vueuse/core": "npm:^15.1.0"
@@ -157,7 +157,7 @@ __metadata:
   peerDependencies:
     vitepress: 2.0.0-alpha.21
     vue: ^3.5.25
-  checksum: 10c0/46fe661dbdbe8f7efae6840ead902650bc2ab3ace0d517c49e778aca5cf6fbe17bf9ea93e035bd2b28cbfca19d67697fd0d816f5a7585003e01445823bfe13ac
+  checksum: 10c0/ca142b0a75efedeb1ec281acedd22ac55edf1cf8bdbe5a1b9670891860bf2afa12fc7a34f68d82f5e7cb09a05f411c4d4cf870226b0849104249fb4f84281542
   languageName: node
   linkType: hard
 
@@ -165,8 +165,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@cordisjs/docs@workspace:."
   dependencies:
-    "@cordisjs/docs-cli": "npm:^0.3.1"
-    "@cordisjs/docs-theme": "npm:^0.3.2"
+    "@cordisjs/docs-cli": "npm:^0.4.0"
+    "@cordisjs/docs-theme": "npm:^0.4.0"
     "@types/node": "npm:^24.10.1"
     typescript: "npm:^5.9.3"
     vitepress: "npm:2.0.0-alpha.21"

@@ -11,8 +11,8 @@
     "sources": "docs-cli sources"
   },
   "devDependencies": {
-    "@cordisjs/docs-cli": "^0.3.1",
-    "@cordisjs/docs-theme": "^0.3.2",
+    "@cordisjs/docs-cli": "^0.4.0",
+    "@cordisjs/docs-theme": "^0.4.0",
     "@types/node": "^24.10.1",
     "typescript": "^5.9.3",
     "vitepress": "2.0.0-alpha.21",
