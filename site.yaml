@@ -13,10 +13,14 @@
 #     key's directory, { text, items }, { link, items }), plus top-level
 #     { include: <source>:<fragment> } items splicing mounted fragments
 #   A fragment is mounted under the key of its sidebar and included in at most one sidebar.
+# - publicUrl: the URL at which the site is published; links to it in the references (@see)
+#   of the API documentation become internal links
 #
 # `yarn sources link` points .sources/<id> at the content directory of a local checkout;
 # `yarn sources clone` clones the branches (for CI). Every mount point docs/<path> is a
 # generated symbolic link and must be listed in .gitignore.
+
+publicUrl: https://cordis.dev
 
 sources:
   cordis:
